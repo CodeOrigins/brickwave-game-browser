@@ -1,0 +1,11 @@
+The MIT license applies to Brickwave material CodeOrigins has the right to
+license. It does not replace or grant rights under any third-party terms.
+
+The build tools install dependencies separately. See
+app/develop/tools/build/package-lock.json and the license and notice files
+provided with the respective npm packages. The editable asset generators
+use Pillow and fontTools, installed separately under their own terms.
+These tools and dependencies are not included in the offline player.
+
+The source includes the Wave Seven font and its editable generator.
+Artwork and audio provenance has not been independently verified.

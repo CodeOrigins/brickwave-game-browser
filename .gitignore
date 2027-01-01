@@ -1,0 +1,12 @@
+/.scratch/
+.playtest-*/
+node_modules/
+npm-debug.log*
+/coverage/
+/.nyc_output/
+/isolate-*.log
+.venv/
+__pycache__/
+*.py[cod]
+/build/
+/dist/

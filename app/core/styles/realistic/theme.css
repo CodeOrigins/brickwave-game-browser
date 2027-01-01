@@ -1,0 +1,94 @@
+[data-look="realistic"] {
+  --muted: #dac7a6;
+  --line: #a5997e;
+  --aqua: #97e0c7;
+  --gold: #ffd37c;
+  --surface: #20302e;
+  --enamel: repeating-linear-gradient(0deg, #ffffff05 0 1px, #0b171805 1px 3px),
+    linear-gradient(150deg, #283c3b, #101c1e);
+  --brass: linear-gradient(#fff6be, #ffd476 15%, #ed9d37 68%, #b56323);
+  color: #fff6db;
+  background: #21140f;
+}
+[data-look="realistic"]::before { background: url("backgrounds/walnut.png") center / cover; }
+[data-look="realistic"] h1 {
+  font-weight: 950;
+  letter-spacing: -.035em;
+  filter: drop-shadow(0 .045em #7c4325) drop-shadow(0 .06em #130e0b);
+}
+[data-look="realistic"] h1 span {
+  color: transparent;
+  background: linear-gradient(#edc594 14%, #ffffe7 35%, #ead0a5 56%, #a86b35 94%);
+  background-clip: text;
+}
+[data-look="realistic"] h1 span + span {
+  background-image: linear-gradient(#ffe37b 10%, #ffad49 40%, #e65526 66%, #942d15 90%);
+}
+[data-look="realistic"] h1::before, [data-look="realistic"] h1::after {
+  width: .86em;
+  height: .42em;
+  margin: 0 .14em;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 61% 100%);
+  background: linear-gradient(#ffde7c 19%, transparent 19% 38%, #ff953f 38% 61%, transparent 61% 79%, #e25228 79%);
+}
+[data-look="realistic"] h1::after { transform: scaleX(-1); }
+[data-look="realistic"] #cabinet {
+  background: repeating-linear-gradient(0deg, #fff2 0 1px, #0001 1px 2px, transparent 2px 4px),
+    linear-gradient(115deg, #465357, #fbf3d7 11%, #727a77 27%, #d4d4c5 55%, #6b7274 80%, #f9edcc);
+  border-color: #eee3bd #7b7569 #534836 #c9bea2;
+  box-shadow: 0 0 0 2px #110e0a, inset 0 0 2px 2px #303638, 0 5px 0 2px #1a1611, 0 13px 30px #000b;
+}
+[data-look="realistic"] #cabinet::before {
+  --bolt: radial-gradient(#433822 16%, #fff9d2 25%, #a98241 45%, #322c22 56%, transparent 65%);
+  inset: 0;
+  background: var(--bolt) left top, var(--bolt) right top, var(--bolt) left bottom, var(--bolt) right bottom;
+  background-size: 9px 9px;
+  background-repeat: no-repeat;
+}
+[data-look="realistic"] #arena { box-shadow: 0 0 0 2px #0b1011, 1px 2px 0 2px #ffeeb78a; }
+[data-look="realistic"] #board { background: #13282a url("backgrounds/lacquer.png") center / cover; }
+[data-look="realistic"] #prompt { background: #071616b8; }
+[data-look="realistic"] :is(#message, dialog h2) {
+  text-transform: uppercase;
+  text-shadow: 0 2px #653b26, 0 4px 10px #0b1512;
+  font-weight: 900;
+  color: #fff4c7;
+}
+[data-look="realistic"] :is(.tools button, .player-tools button, kbd, #restart, dialog button) {
+  background: linear-gradient(#53605d, #25312f 55%, #17211e);
+  border-color: #c8c9b0 #726d5e #524e45 #adab93;
+  box-shadow: inset 0 -2px #111d1a, 0 2px 3px #000a;
+  text-shadow: 0 1px #121716;
+}
+[data-look="realistic"] :is(#action, #confirm-restart, #options-dialog button[aria-pressed="true"]) {
+  background: var(--brass);
+  color: #361809;
+  border-color: #ffea9f #d39d47 #944a19 #ffd789;
+  box-shadow: inset 0 2px #fff3bd, 0 2px #65331a, 0 3px 8px #000b;
+  text-shadow: 0 1px #ffe597;
+}
+[data-look="realistic"] #action {
+  font-weight: 900;
+  text-transform: uppercase;
+  box-shadow: inset 0 3px 7px #ffffc991, 0 4px #8e3f18, 0 0 0 4px #151c19, 0 4px 0 4px #080c09, 0 4px 24px #ffc0384d;
+}
+[data-look="realistic"] :is(dialog, #rally-status section) {
+  background: var(--enamel);
+  border-color: #aa946d;
+  box-shadow: 0 3px 6px #0e0805ab, inset 0 1px #ffe6b05c, inset 0 0 10px #030e0e;
+}
+[data-look="realistic"] :is(.player-dialog input, .player-dialog select, #guide-content canvas) { background: #0c1c1c; }
+[data-look="realistic"] section h2 { color: var(--muted); font-weight: 800; letter-spacing: .055em; }
+[data-look="realistic"] section h2::after { background: #b9945e80; height: 2px; }
+[data-look="realistic"] :is(#score, .number) {
+  font-family: Consolas, monospace;
+  font-weight: bold;
+  color: var(--gold);
+  text-shadow: 0 0 10px #ed762e96;
+}
+[data-look="realistic"] #lives i {
+  background: radial-gradient(circle at 26% 23%, #fff2b9, #ff693f 19%, #dc3315 56%, #5e2115);
+  clip-path: polygon(50% 100%, 0 40%, 0 15%, 18% 0, 34% 0, 50% 15%, 66% 0, 82% 0, 100% 15%, 100% 40%);
+}
+[data-look="realistic"] :is(.hint, footer, #detail) { text-shadow: 0 2px 4px #130e0b; }
+[data-look="realistic"] footer { color: #eddcbf; }

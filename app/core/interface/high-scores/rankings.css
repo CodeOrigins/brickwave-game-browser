@@ -1,0 +1,12 @@
+#current-user { color: var(--aqua); }
+#player-name { display: block; width: 100%; margin: 4px 0; user-select: text; }
+#name-note { color: var(--muted); }
+#score-result { margin: 0; color: var(--gold); }
+#score-result:empty, #ranking-status:empty, #ranking-list:empty { display: none; }
+#ranking-list { margin: 0; padding-left: 2em; }
+#ranking-list li { padding: 6px 0 6px 4px; border-top: 1px solid #a9a9d438; overflow-wrap: anywhere; }
+#ranking-list strong { float: right; margin-left: .6em; color: var(--aqua); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  #score-result { grid-row: 5; grid-column: 1; place-self: start center; text-align: center; }
+}

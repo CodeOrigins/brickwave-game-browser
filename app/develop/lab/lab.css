@@ -1,0 +1,134 @@
+.tools #lab-toggle {
+  position: absolute;
+  inset-inline-end: calc(100% + 8px);
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  width: 34px;
+  height: 34px;
+  color: var(--aqua);
+}
+#lab-toggle svg { width: 18px; }
+[data-lab] #lab-toggle { border-color: var(--aqua); }
+[data-lab] #name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+#lab-panel {
+  --lab-surface: #14132b;
+  --lab-line: #625987;
+  position: absolute;
+  z-index: 5;
+  inset-inline-end: 0;
+  inset-block-start: calc(100% + 8px);
+  width: min(368px, calc(100vw - 24px));
+  max-height: min(38rem, calc(100svh - max(var(--head), 110px) - 12px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--lab-line);
+  border-radius: 10px;
+  background: var(--lab-surface);
+  box-shadow: 0 12px 40px #030513b3;
+  font-size: 14px;
+}
+[data-look="modern"] #lab-panel { --lab-surface: #11243a; --lab-line: #526780; }
+[data-look="realistic"] #lab-panel, [data-look="tech-noir"] #lab-panel {
+  --lab-surface: var(--surface);
+  --lab-line: var(--line);
+}
+.lab-heading, .lab-actions { display: flex; align-items: center; gap: 8px; }
+.lab-heading h2, .lab-actions small { margin-right: auto; }
+#lab-title::after { display: none; }
+#lab-panel button {
+  min-height: 32px;
+  padding: 3px 8px;
+  border: 1px solid var(--lab-line);
+  border-radius: 5px;
+  background: #ffffff0e;
+}
+#lab-panel button:focus-visible { outline-offset: 1px; }
+#lab-panel #lab-touch { flex: none; align-self: start; }
+#lab-panel #lab-touch[aria-pressed="true"] { color: var(--aqua); border-color: currentColor; }
+#lab-panel kbd { height: auto; min-width: 16px; padding: 2px 4px; font-size: 11px; }
+.lab-actions small { color: var(--muted); }
+.lab-actions button { white-space: nowrap; }
+
+#lab-search {
+  width: 100%;
+  flex: none;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid var(--lab-line);
+  border-radius: 6px;
+  background: #0003;
+  color: inherit;
+  font: inherit;
+  user-select: text;
+}
+#lab-search::placeholder { color: var(--muted); }
+#lab-search:focus-visible { outline: 2px solid var(--aqua); outline-offset: 1px; }
+#lab-search-status { margin: 0; padding-inline: 4px; color: var(--muted); }
+#lab-search-status:empty { display: none; }
+
+#lab-tree, #lab-tree ul { padding: 0; margin: 0; list-style: none; }
+#lab-tree {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+  border: 1px solid var(--lab-line);
+  border-radius: 6px;
+  background: #0003;
+}
+#lab-tree ul { padding-inline-start: 15px; }
+#lab-tree [role="treeitem"]:focus { outline: none; }
+.lab-node {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 28px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+[aria-expanded] > .lab-node { font-weight: 750; }
+[aria-expanded] > .lab-node::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  margin: 0 3px 0 1px;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+[aria-expanded="true"] > .lab-node::before { transform: translateY(-2px) rotate(135deg); }
+.lab-node:hover, #lab-tree [aria-selected="true"] > .lab-node { background: #ffffff13; }
+#lab-tree [aria-selected="true"] > .lab-node {
+  color: var(--aqua);
+  box-shadow: inset 3px 0 currentColor;
+}
+#lab-tree :focus-visible > .lab-node { outline: 2px solid white; outline-offset: -2px; }
+
+#lab-guide { display: grid; gap: 4px; padding: 8px 10px; border-inline-start: 2px solid var(--aqua); }
+#lab-guide :is(h3, p) { margin: 0; }
+#lab-name { color: var(--aqua); font-size: 16px; }
+#lab-guide strong { color: var(--gold, var(--aqua)); }
+#lab-state { color: var(--muted); font-size: 12px; }
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .tools:has(#lab-toggle) { position: relative; }
+}
+
+[data-lab]:has(#lab-touch[aria-pressed="true"]) { --touch-max-width: 370px; }
+[data-input="touch"] .tools #lab-toggle {
+  position: static;
+  translate: none;
+  width: 44px;
+  height: 44px;
+}
+[data-input="touch"] #lab-panel {
+  width: min(368px, 100%);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}

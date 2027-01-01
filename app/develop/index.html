@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brickwave</title>
+  <link rel="stylesheet" href="../core/interface/display/layout.css">
+  <link rel="stylesheet" href="../core/interface/menus/menus.css">
+  <link rel="stylesheet" href="../core/interface/high-scores/rankings.css">
+  <link rel="stylesheet" href="../core/interface/help/help.css">
+  <link rel="stylesheet" href="../core/interface/display/hud.css">
+  <link rel="stylesheet" href="../core/styles/retro/theme.css">
+  <link rel="stylesheet" href="../core/styles/modern/theme.css">
+  <link rel="stylesheet" href="../core/styles/realistic/theme.css">
+  <link rel="stylesheet" href="../core/styles/tech-noir/theme.css">
+  <link rel="stylesheet" href="../core/interface/display/touch.css">
+  <link rel="stylesheet" href="lab/lab.css">
+  <script defer src="../core/content/levels/campaign.js"></script>
+  <script defer src="../core/content/locales/languages.js"></script>
+  <script defer src="../core/content/locales/en/messages.js"></script>
+  <script defer src="../core/content/locales/pl/messages.js"></script>
+  <script defer src="../core/content/locales/zh-Hans/messages.js"></script>
+  <script defer src="../core/content/locales/es/messages.js"></script>
+  <script defer src="../core/content/locales/hi/messages.js"></script>
+  <script defer src="../core/content/locales/fr/messages.js"></script>
+  <script defer src="../core/content/locales/pt-PT/messages.js"></script>
+  <script defer src="../core/content/locales/id/messages.js"></script>
+  <script defer src="../core/content/locales/de/messages.js"></script>
+  <script defer src="../core/content/locales/ja/messages.js"></script>
+  <script defer src="../core/content/locales/vi/messages.js"></script>
+  <script defer src="../core/content/locales/it/messages.js"></script>
+  <script defer src="../core/content/locales/tr/messages.js"></script>
+  <script defer src="../core/content/locales/nl-NL/messages.js"></script>
+  <script defer src="../core/content/locales/nl-BE/messages.js"></script>
+  <script defer src="../core/content/locales/da/messages.js"></script>
+  <script defer src="../core/content/locales/et/messages.js"></script>
+  <script defer src="../core/content/locales/fi/messages.js"></script>
+  <script defer src="../core/content/locales/is/messages.js"></script>
+  <script defer src="../core/content/locales/nb/messages.js"></script>
+  <script defer src="../core/content/locales/nn/messages.js"></script>
+  <script defer src="../core/content/locales/sv/messages.js"></script>
+  <script defer src="../core/content/docs/guide.js"></script>
+  <script defer src="../core/content/docs/en/guide.js"></script>
+  <script defer src="../core/content/docs/pl/guide.js"></script>
+  <script defer src="../core/content/docs/zh-Hans/guide.js"></script>
+  <script defer src="../core/content/docs/es/guide.js"></script>
+  <script defer src="../core/content/docs/hi/guide.js"></script>
+  <script defer src="../core/content/docs/fr/guide.js"></script>
+  <script defer src="../core/content/docs/pt-PT/guide.js"></script>
+  <script defer src="../core/content/docs/id/guide.js"></script>
+  <script defer src="../core/content/docs/de/guide.js"></script>
+  <script defer src="../core/content/docs/ja/guide.js"></script>
+  <script defer src="../core/content/docs/vi/guide.js"></script>
+  <script defer src="../core/content/docs/it/guide.js"></script>
+  <script defer src="../core/content/docs/tr/guide.js"></script>
+  <script defer src="../core/content/docs/nl-NL/guide.js"></script>
+  <script defer src="../core/content/docs/nl-BE/guide.js"></script>
+  <script defer src="../core/content/docs/da/guide.js"></script>
+  <script defer src="../core/content/docs/et/guide.js"></script>
+  <script defer src="../core/content/docs/fi/guide.js"></script>
+  <script defer src="../core/content/docs/is/guide.js"></script>
+  <script defer src="../core/content/docs/nb/guide.js"></script>
+  <script defer src="../core/content/docs/nn/guide.js"></script>
+  <script defer src="../core/content/docs/sv/guide.js"></script>
+  <script defer src="../core/interface/localization/localization.js"></script>
+  <script defer src="../core/logic/physics/motion.js"></script>
+  <script defer src="../core/logic/mechanics/bricks.js"></script>
+  <script defer src="../core/logic/mechanics/effects.js"></script>
+  <script defer src="../core/logic/progression/campaign.js"></script>
+  <script defer src="../core/logic/scoring/points.js"></script>
+  <script defer src="../core/logic/engine/game.js"></script>
+  <script defer src="../core/interface/display/screen.js"></script>
+  <script defer src="../core/interface/display/display.js"></script>
+  <script defer src="../core/interface/display/sprites.js"></script>
+  <script defer src="../core/interface/sound.js"></script>
+  <script defer src="../core/interface/menus/menus.js"></script>
+  <script defer src="../core/interface/help/help.js"></script>
+  <script defer src="../core/interface/high-scores/storage.js"></script>
+  <script defer src="../core/interface/high-scores/rankings.js"></script>
+  <script defer src="../core/interface/display/hud.js"></script>
+  <script defer src="../core/interface/controls/controls.js"></script>
+  <script defer src="../core/interface/controls/touch.js"></script>
+  <script defer src="../core/styles/retro/sprites/objects.js"></script>
+  <script defer src="../core/styles/retro/animations/motion.js"></script>
+  <script defer src="../core/styles/retro/sounds/cues.js"></script>
+  <script defer src="../core/styles/modern/sprites/objects.js"></script>
+  <script defer src="../core/styles/modern/animations/motion.js"></script>
+  <script defer src="../core/styles/modern/sounds/cues.js"></script>
+  <script defer src="../core/styles/realistic/sprites/objects.js"></script>
+  <script defer src="../core/styles/realistic/animations/motion.js"></script>
+  <script defer src="../core/styles/realistic/sounds/cues.js"></script>
+  <script defer src="../core/styles/tech-noir/sprites/objects.js"></script>
+  <script defer src="../core/styles/tech-noir/animations/motion.js"></script>
+  <script defer src="../core/styles/tech-noir/sounds/cues.js"></script>
+  <script defer src="../core/main.js"></script>
+  <script defer src="previews/boards.js"></script>
+  <script defer src="lab/games.js"></script>
+  <script defer src="lab/feedback.js"></script>
+  <script defer src="lab/panel.js"></script>
+</head>
+<body data-look="retro">
+  <button id="lab-toggle" lang="en" hidden aria-label="Open Gameplay Lab" aria-expanded="false"
+    aria-controls="lab-panel" title="Gameplay Lab (L)">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M7 2h10v2h-1v5l6 10v2H2v-2L8 9V4H7zm3 2v6l-3 5h10l-3-5V4z" fill-rule="evenodd"/>
+    </svg>
+  </button>
+  <section id="lab-panel" lang="en" hidden aria-labelledby="lab-title">
+    <div class="lab-heading">
+      <h2 id="lab-title">Gameplay Lab</h2>
+      <button id="lab-close" type="button">Collapse</button>
+    </div>
+    <input id="lab-search" type="search" placeholder="Search test levels" aria-label="Search test levels by name"
+      aria-controls="lab-tree" autocomplete="off" spellcheck="false">
+    <button id="lab-touch" type="button" aria-pressed="false">Touch Controls</button>
+    <ul id="lab-tree" role="tree" aria-label="Test levels"></ul>
+    <p id="lab-search-status" role="status"></p>
+    <div id="lab-guide" role="region" aria-labelledby="lab-name">
+      <h3 id="lab-name"></h3>
+      <p><strong>What it is:</strong> <span id="lab-how"></span></p>
+      <p><strong>How to play:</strong> <span id="lab-task"></span></p>
+      <div id="lab-state" role="status"></div>
+    </div>
+    <div class="lab-actions">
+      <small>Unlimited retries</small>
+      <button id="lab-reset" type="button" aria-keyshortcuts="R">Reset <kbd>R</kbd></button>
+      <button id="lab-exit" type="button" aria-keyshortcuts="L">Exit Lab <kbd>L</kbd></button>
+    </div>
+  </section>
+</body>
+</html>

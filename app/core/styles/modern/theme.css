@@ -1,0 +1,105 @@
+[data-look="modern"] {
+  --muted: #b4c7e0;
+  --aqua: #76ffe0;
+  --gold: #ffdf9a;
+  --surface: #10243be8;
+  --line: #526780;
+  color: #f3f9ff;
+  background: #060e1f;
+}
+[data-look="modern"]::before {
+  background: url("backgrounds/current.png") center / 100% 100%;
+}
+[data-look="modern"] h1 {
+  font-weight: 950;
+  letter-spacing: -.04em;
+}
+[data-look="modern"] h1 span + span {
+  margin-left: .045em;
+  color: var(--aqua);
+}
+[data-look="modern"] h1::after { display: none; }
+[data-look="modern"] h1::before {
+  width: 1.15em;
+  height: .83em;
+  margin: .04em .24em 0 0;
+  background: #53deff;
+  clip-path: polygon(0 42%, 21% 42%, 38% 0, 58% 62%, 70% 37%, 100% 37%, 92% 60%,
+    80% 60%, 56% 100%, 36% 46%, 28% 65%, 0 65%);
+}
+
+[data-look="modern"] section h2 {
+  font-weight: 750;
+  letter-spacing: .08em;
+  color: var(--muted);
+}
+[data-look="modern"] section h2::after {
+  height: 1px;
+  background: #7397bd60;
+}
+[data-look="modern"] :is(#score, .number) {
+  font-family: system-ui, sans-serif;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.025em;
+}
+[data-look="modern"] #score { color: var(--aqua); }
+[data-look="modern"] #lives i {
+  background: #ff668a;
+  clip-path: polygon(50% 98%, 30% 81%, 13% 62%, 5% 49%, 1% 37%, 1% 24%, 6% 13%,
+    14% 5%, 24% 1%, 34% 2%, 43% 7%, 50% 16%, 57% 7%, 66% 2%, 76% 1%, 86% 5%,
+    94% 13%, 99% 24%, 99% 37%, 95% 49%, 87% 62%, 70% 81%);
+}
+[data-look="modern"] :is(.tools button, .player-tools button, kbd, #restart, dialog button) {
+  background: var(--surface);
+  color: #f2f8ff;
+}
+[data-look="modern"] kbd { border-radius: 7px; }
+[data-look="modern"] #options-dialog [aria-pressed="true"] {
+  color: var(--aqua);
+  border-color: #56efdd;
+  background: #0c414e;
+}
+[data-look="modern"] button:enabled:hover { filter: brightness(1.1); border-color: #c6fffc; }
+[data-look="modern"] button:focus-visible { outline: 2px solid white; }
+
+[data-look="modern"] #cabinet {
+  border-color: #54819a;
+  border-radius: 18px;
+  background: #19364e;
+}
+[data-look="modern"] #cabinet::before {
+  inset: -1px 12%;
+  border-top: 2px solid #93ffee99;
+  border-bottom: 2px solid #938aff99;
+}
+[data-look="modern"] #board {
+  background: #061225 url("backgrounds/undertow.png") center / cover;
+}
+[data-look="modern"] #prompt {
+  border-radius: 8px;
+  background: #040f22b8;
+}
+[data-look="modern"] #message, [data-look="modern"] dialog h2 {
+  color: #f3fbff;
+  font-family: system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -.04em;
+  text-transform: none;
+}
+[data-look="modern"] #action, [data-look="modern"] dialog #confirm-restart {
+  background: var(--aqua);
+  color: #062437;
+  border-color: #baffef;
+}
+[data-look="modern"] #action {
+  text-transform: none;
+  font-family: system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+[data-look="modern"] dialog {
+  background: #12283e;
+  border-radius: 18px;
+}
+[data-look="modern"] footer { color: #c6dbef; }
