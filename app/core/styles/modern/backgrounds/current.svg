@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+  <defs>
+    <radialGradient id="violet" cx="0" cy="0" r="1" gradientTransform="translate(1 .15) scale(.75 .637)">
+      <stop stop-color="#262853"/>
+      <stop offset="1" stop-color="#262853" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="teal" cx="0" cy="0" r="1" gradientTransform="translate(0 .83) scale(.735 .61)">
+      <stop stop-color="#024153"/>
+      <stop offset="1" stop-color="#024153" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shade">
+      <stop stop-color="#061125" stop-opacity="0"/>
+      <stop offset=".09" stop-color="#061125"/>
+      <stop offset=".91" stop-color="#061125"/>
+      <stop offset="1" stop-color="#061125" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="light" x2="1" y2=".15">
+      <stop stop-color="#31ffd6"/>
+      <stop offset=".28" stop-color="#00bdff"/>
+      <stop offset=".62" stop-color="#4774fe"/>
+      <stop offset="1" stop-color="#c277ff"/>
+    </linearGradient>
+    <linearGradient id="depth" x2=".3" y2="1">
+      <stop stop-color="#7061dd"/>
+      <stop offset=".45" stop-color="#1773e8"/>
+      <stop offset="1" stop-color="#14e4dd" stop-opacity="0"/>
+    </linearGradient>
+    <g id="threads" fill="none" stroke="url(#light)">
+      <path d="M-50 426C493 549 360 1136 941 874S1282 445 1650 327"/>
+      <path d="M-50 458C478 537 413 1145 958 873S1280 478 1650 336"/>
+      <path d="M-50 490C462 525 466 1154 975 872S1278 511 1650 345"/>
+      <path d="M-50 522C447 513 519 1163 992 871S1276 544 1650 354"/>
+    </g>
+  </defs>
+  <rect width="1600" height="1000" fill="#060e1f"/>
+  <rect width="1600" height="1000" fill="url(#violet)"/>
+  <rect width="1600" height="1000" fill="url(#teal)"/>
+  <path fill="url(#depth)" opacity=".25" d="M0 516C349 478 392 930 798 815S1343 267 1600 353V1000H0Z"/>
+  <path fill="url(#light)" opacity=".14" d="M0 477C398 531 350 980 832 853S1256 420 1600 314C1354 385 1310 703 912 902S386 534 0 698Z"/>
+  <path fill="url(#light)" opacity=".1" d="M0 709C249 457 541 902 951 849S1494 312 1600 290C1318 702 1256 863 873 904S183 501 0 801Z"/>
+  <g stroke-width="1.4">
+    <use href="#threads" opacity=".22"/>
+    <use href="#threads" y="10" opacity=".16"/>
+    <use href="#threads" y="20" opacity=".1"/>
+  </g>
+  <g fill="none" stroke="url(#light)">
+    <path d="M0 630C416 432 335 1010 868 854S1280 498 1600 406" opacity=".48" stroke-width="2"/>
+    <path d="M0 641C416 432 335 1010 868 854S1280 480 1600 397" opacity=".22"/>
+    <path d="M0 686C348 353 574 1050 1168 700S1458 364 1600 246" opacity=".28"/>
+    <path d="M0 873Q183 612 498 737M1271 640Q1523 470 1600 500" opacity=".35"/>
+  </g>
+  <rect width="1600" height="1000" fill="url(#shade)" opacity=".35"/>
+</svg>
