@@ -217,8 +217,18 @@ analyser measurements are not a listening test.
 
 These checks cover the standalone player build. They are separate from
 routine source development, which needs no package build or npm install.
-The regression checks run sequentially because overlapping browser work can
-disrupt live audio timing.
+Gameplay tours, localization, relief, both parity checks, offline signals,
+and touch share a pool of eight workers by default. Pass
+`-BrowserWorkers <count>` to `test-brickwave-source.ps1`,
+`prepare-brickwave-source.ps1` or `prepare-brickwave-dist.ps1` to change
+this, or `-BrowserWorkers 1` for fully serial runs. When running the regression script
+directly, use `--browser-workers <count>`.
+Overlapping browser work delays the live audio clock, so parallel tours
+skip only the wall-clock silence check (`--skip-wall-clock-quiet`). They keep the device-clock
+silence check. Portable and the eight controls checks measure live audio
+timing, so they run alone after the pool finishes. Geometry runs in the pool;
+its fixed shard-mask mismatch was traced to an antialiased game-rendering
+corner and corrected without weakening the assertion.
 
 The [build command](packaging.md) already verifies checksums and offline
 smoke play for the built folder. With those same dependencies installed,

@@ -297,8 +297,11 @@ class Display {
     ctx.beginPath();
     ctx.moveTo(x - SHARD_RADIUS, y - SHARD_RADIUS);
     ctx.lineTo(x + SHARD_RADIUS, y - SHARD_RADIUS);
+    // Square top corners keep both corner pixels solid instead of anti-aliased.
+    ctx.lineTo(x + SHARD_RADIUS, y - SHARD_RADIUS + 1);
     ctx.lineTo(x + 1, y + SHARD_RADIUS);
     ctx.lineTo(x - 1, y + SHARD_RADIUS);
+    ctx.lineTo(x - SHARD_RADIUS, y - SHARD_RADIUS + 1);
     ctx.closePath();
     ctx.fillStyle = this.art.feature.ink;
     ctx.fill();

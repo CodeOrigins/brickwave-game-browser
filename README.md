@@ -62,9 +62,7 @@ replacement for the full regression suite.
 ## Publication
 
 A source change here is not a live game release. The hosted player is built
-and verified from reviewed source, then published separately. The
-[CodeOrigins Studio](https://studio.codeorigins.com) portfolio is also an
-independent site.
+and verified from reviewed source, then published separately.
 
 See [LICENSE](LICENSE) and [NOTICE](NOTICE) for licensing and dependency
 information.
