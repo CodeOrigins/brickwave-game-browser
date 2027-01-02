@@ -1,0 +1,59 @@
+name: Notify on main update
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  notify:
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: notify
+      deployment: false
+    steps:
+      - name: Check notification configuration
+        shell: bash
+        env:
+          APP_CLIENT_ID: ${{ secrets.NOTIFY_APP_CLIENT_ID }}
+          APP_PRIVATE_KEY: ${{ secrets.NOTIFY_APP_PRIVATE_KEY }}
+          TARGET_OWNER: ${{ secrets.NOTIFY_TARGET_OWNER }}
+          TARGET_REPO: ${{ secrets.NOTIFY_TARGET_REPO }}
+          TARGET_WORKFLOW: ${{ secrets.NOTIFY_TARGET_WORKFLOW }}
+        run: |
+          if [[ -z "${APP_CLIENT_ID:-}" || -z "${APP_PRIVATE_KEY:-}" || -z "${TARGET_OWNER:-}" || \
+                -z "${TARGET_REPO:-}" || -z "${TARGET_WORKFLOW:-}" ]]; then
+            echo "::error::Notification configuration is incomplete."
+            exit 1
+          fi
+
+      - name: Get notification token
+        id: token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3
+        with:
+          client-id: ${{ secrets.NOTIFY_APP_CLIENT_ID }}
+          private-key: ${{ secrets.NOTIFY_APP_PRIVATE_KEY }}
+          owner: ${{ secrets.NOTIFY_TARGET_OWNER }}
+          repositories: ${{ secrets.NOTIFY_TARGET_REPO }}
+          permission-actions: write
+
+      - name: Send notification
+        shell: bash
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          TARGET_OWNER: ${{ secrets.NOTIFY_TARGET_OWNER }}
+          TARGET_REPO: ${{ secrets.NOTIFY_TARGET_REPO }}
+          TARGET_WORKFLOW: ${{ secrets.NOTIFY_TARGET_WORKFLOW }}
+          SOURCE_REVISION: ${{ github.sha }}
+        run: |
+          if ! gh api --method POST \
+            "repos/$TARGET_OWNER/$TARGET_REPO/actions/workflows/$TARGET_WORKFLOW/dispatches" \
+            --raw-field ref=main --raw-field "inputs[source-revision]=$SOURCE_REVISION" \
+            > /dev/null 2>&1; then
+            echo "::error::Notification failed."
+            exit 1
+          fi
+          echo "Notification sent."
