@@ -5,7 +5,7 @@ messagesByLanguage.fi = {
   anonymous: 'Nimetön', done: 'Valmis', close: 'Sulje', cancel: 'Peruuta', restart: 'Aloita alusta',
   style: 'Tyyli', lookSound: 'Ilme ja äänet', difficulty: 'Vaikeustaso', language: 'Kieli', apply: 'Käytä',
   optional: 'Valinnainen', nameNote: 'Uusiin paikallisiin ennätyksiin. Aiempien tulosten nimet eivät vaihdu.',
-  retro: 'Retro', modern: 'Moderni', realistic: 'Flipperi', 'tech-noir': 'Teollinen',
+  retro: 'Retro', modern: 'Moderni', pinball: 'Flipperi', 'industrial': 'Teollinen',
   relaxed: 'Rento', arcade: 'Pelihalli', selection: '{style} / {mode}',
   menus: 'Pelivalikot', gameStatus: 'Pelin tila', inPlay: 'Pelissä', playfield: 'Brickwaven pelikenttä',
   canvasRequired: 'Brickwave tarvitsee selaimen, joka tukee Canvas-elementtiä.', abilities: 'Kentän kyvyt',

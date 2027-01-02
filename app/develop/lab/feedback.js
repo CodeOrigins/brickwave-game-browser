@@ -14,13 +14,13 @@ const LAB_CUES = {
     lift: [drop(1420, .18, .22, 0, 530), drop(2130, .07, .2, 0, 795)],
     bank: [...chime(0, 784, .18, .135), ...chime(.064, 1175, .28, .12)]
   },
-  realistic: typeof REALISTIC_CUES === 'undefined' ? null : {
+  pinball: typeof PINBALL_CUES === 'undefined' ? null : {
     pin: [knock(244), ...strike(754, .093, .12, .018)],
     relay: [...strike(577, .118, .16), ...strike(1154, .104, .22, .077)],
     lift: [...strike(1348, .118, .15), ...strike(2019, .083, .145, .059)],
     bank: [...strike(932, .11, .19), ...strike(1397, .105, .23, .085)]
   },
-  'tech-noir': typeof TECH_NOIR_CUES === 'undefined' ? null : {
+  industrial: typeof INDUSTRIAL_CUES === 'undefined' ? null : {
     pin: [...girder(613, 0, .102, .088), ...piston(158, .047, .142)],
     relay: [...girder(381, 0, .085), ...girder(572, .063, .093), coil(143, 284, .147, .006)],
     lift: [steamJet(3270, .19, .217), coil(125, 651, .176), ...piston(137, .134)],
@@ -38,7 +38,7 @@ function drawExperiment(ctx, game) {
   if (game.pad) {
     const { x, y, width } = game.pad;
     const left = x - width / 2;
-    if (display.art === REALISTIC || display.art === TECH_NOIR) {
+    if (display.art === PINBALL || display.art === INDUSTRIAL) {
       ctx.save();
       ctx.translate(0, y - PADDLE_Y);
       display.art.drawPaddle(ctx, { x, width, timers: { magnet: 1 } });

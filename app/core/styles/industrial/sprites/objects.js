@@ -1,6 +1,6 @@
 'use strict';
 
-const TECH_NOIR = courtArt({
+const INDUSTRIAL = courtArt({
   controls: VECTOR_CONTROLS,
   feature: { box: rect, gold: '#ffbb50', ink: '#0a1114', cap: 'square',
     font: 'bold 19px monospace', statusFont: 'bold 23px monospace' },

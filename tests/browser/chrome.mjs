@@ -6,7 +6,7 @@ import { delimiter, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const entry = process.env.BRICKWAVE_ENTRY ?? 'develop';
-export const looks = ['retro', 'modern', 'realistic', 'tech-noir'];
+export const looks = ['retro', 'modern', 'pinball', 'industrial'];
 if (!['core', 'develop'].includes(entry)) throw new Error('BRICKWAVE_ENTRY must be core or develop');
 const packaged = process.env.BRICKWAVE_GAME_DIR;
 if (packaged && entry !== 'core') throw new Error('BRICKWAVE_GAME_DIR requires BRICKWAVE_ENTRY=core');
@@ -77,6 +77,11 @@ export async function withChrome(run, { profile: reusedProfile } = {}) {
   }
   const closed = once(chrome, 'close');
   const pending = new Map();
+  const clearPending = () => {
+    for (const { timer } of pending.values()) clearTimeout(timer);
+    pending.clear();
+  };
+  closed.then(clearPending, clearPending);
   const errors = [];
   const requests = [];
   const resources = [];
@@ -122,12 +127,28 @@ export async function withChrome(run, { profile: reusedProfile } = {}) {
       if (method === 'Network.loadingFailed') errors.push(params.errorText);
     }
   });
-  function send(method, params = {}) {
+  function send(method, params = {}, timeoutMs = 15000) {
     return new Promise((resolve, reject) => {
       const key = ++id;
-      const timer = setTimeout(() => reject(new Error(`Timeout: ${method}`)), 15000);
+      const timer = setTimeout(() => {
+        pending.delete(key);
+        reject(new Error(`Timeout: ${method}`));
+      }, timeoutMs);
       pending.set(key, { resolve, reject, timer });
       chrome.stdio[3].write(JSON.stringify({ id: key, method, params, sessionId }) + '\0');
+    });
+  }
+  function waitForClose(timeoutMs) {
+    if (chrome.exitCode !== null) return Promise.resolve(true);
+    return new Promise(resolve => {
+      const timer = setTimeout(() => resolve(false), timeoutMs);
+      closed.then(() => {
+        clearTimeout(timer);
+        resolve(true);
+      }, () => {
+        clearTimeout(timer);
+        resolve(false);
+      });
     });
   }
   async function evaluate(expression) {
@@ -204,6 +225,7 @@ export async function withChrome(run, { profile: reusedProfile } = {}) {
     })()`);
     assert.deepEqual(selected, [style ?? selected[0], mode ?? selected[1], true, true]);
   }
+  let failed = false;
   try {
     const { product } = await send('Browser.getVersion');
     const { targetInfos } = await send('Target.getTargets');
@@ -217,16 +239,37 @@ export async function withChrome(run, { profile: reusedProfile } = {}) {
     });
     return await run({ product, open, resize, evaluate, send, screenshot, requests, resources, errors, rect, key, press, moveMouse,
       moveBy, click, chooseOptions, stageBoard, prepareBoard });
+  } catch (error) {
+    failed = true;
+    throw error;
   } finally {
     sessionId = undefined;
-    if (chrome.exitCode === null) {
-      try {
-        await send('Browser.close');
-      } finally {
-        if (chrome.exitCode === null) setTimeout(() => chrome.kill(), 3000).unref();
+    let cleanupError;
+    try {
+      if (chrome.exitCode === null) {
+        try {
+          await Promise.race([send('Browser.close', {}, 3000), closed]);
+        } catch (error) {
+          if (chrome.exitCode === null) console.warn(`[Browser] Browser.close did not complete: ${error.message}`);
+        }
       }
+      if (!(await waitForClose(3000)) && chrome.exitCode === null) {
+        console.warn('[Browser] Chrome did not exit after Browser.close; terminating the test process.');
+        chrome.kill();
+        if (!(await waitForClose(3000))) throw new Error('Chrome did not exit after termination.');
+      }
+      await closed;
+    } catch (error) {
+      cleanupError = error;
     }
-    await closed;
-    if (!reusedProfile) rmSync(profile, { recursive: true, maxRetries: 6, retryDelay: 150 });
+    try {
+      if (!reusedProfile) rmSync(profile, { recursive: true, maxRetries: 6, retryDelay: 150 });
+    } catch (error) {
+      cleanupError ??= error;
+    }
+    if (cleanupError) {
+      if (failed) console.error(`[Browser] Cleanup also failed: ${cleanupError.message}`);
+      else throw cleanupError;
+    }
   }
 }

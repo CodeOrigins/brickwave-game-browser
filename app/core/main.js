@@ -3,8 +3,8 @@
 const styles = {
   retro: { art: RETRO, motion: RETRO_MOTION, cues: typeof RETRO_CUES === 'undefined' ? null : RETRO_CUES },
   modern: { art: MODERN, motion: MODERN_MOTION, cues: typeof MODERN_CUES === 'undefined' ? null : MODERN_CUES },
-  realistic: { art: REALISTIC, motion: REALISTIC_MOTION, cues: typeof REALISTIC_CUES === 'undefined' ? null : REALISTIC_CUES },
-  'tech-noir': { art: TECH_NOIR, motion: TECH_NOIR_MOTION, cues: typeof TECH_NOIR_CUES === 'undefined' ? null : TECH_NOIR_CUES }
+  pinball: { art: PINBALL, motion: PINBALL_MOTION, cues: typeof PINBALL_CUES === 'undefined' ? null : PINBALL_CUES },
+  industrial: { art: INDUSTRIAL, motion: INDUSTRIAL_MOTION, cues: typeof INDUSTRIAL_CUES === 'undefined' ? null : INDUSTRIAL_CUES }
 };
 const display = new Display(document.querySelector('#board'));
 const sound = typeof Sound === 'undefined' ? null : new Sound();

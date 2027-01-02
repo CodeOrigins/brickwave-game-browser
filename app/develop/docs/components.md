@@ -39,20 +39,19 @@ Each style supplies [sprites](../../core/styles/retro/sprites/objects.js),
 [motion and effects](../../core/styles/retro/animations/motion.js),
 [cue definitions](../../core/styles/retro/sounds/cues.js) and
 [theme](../../core/styles/retro/theme.css). [Modern](../../core/styles/modern),
-[Pinball](../../core/styles/realistic) and [Industrial](../../core/styles/tech-noir)
+[Pinball](../../core/styles/pinball) and [Industrial](../../core/styles/industrial)
 implement the same contract. The last two share `mechanicalMotion` for
 the five outgoing scenes, with separate painters for breakage, reveals,
 burns and impacts. CSS resolves scenery and fonts relative to its own
-file, not the launcher. The `realistic` and `tech-noir` IDs are stored
-values, not labels. Keep them stable across Options, CSS, script bindings,
-Lab and packaging so both first-release choices still load.
+file, not the launcher. Style IDs match the folder names. `readOptions`
+converts choices saved with the former `realistic` and `tech-noir` IDs.
 
 Bank entries are lists of `[delay, duration, initialHz, finalHz, waveform,
 gain, attack?, glide?]` in seconds and Hz. `noise` uses a separately
 seeded buffer per context and a band-pass filter; other notes use
 oscillators. The live master is independent of the disposable cue
 channel, so a switch can retire even future notes without changing mute.
-The [Industrial bank](../../core/styles/tech-noir/sounds/cues.js) combines
+The [Industrial bank](../../core/styles/industrial/sounds/cues.js) combines
 short `girder` strikes, a `piston` thump, filtered `steamJet` noise,
 `coil` snaps and detuned `plantHorn` signals. [Lab](../lab/feedback.js)
 uses the same voices for its four proposal cues. These are individual

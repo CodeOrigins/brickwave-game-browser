@@ -5,7 +5,7 @@ messagesByLanguage.id = {
   anonymous: 'Anonim', done: 'Selesai', close: 'Tutup', cancel: 'Batal', restart: 'Mulai ulang',
   style: 'Gaya', lookSound: 'Tampilan dan suara', difficulty: 'Kesulitan', language: 'Bahasa', apply: 'Terapkan',
   optional: 'Opsional', nameNote: 'Dipakai untuk skor lokal baru. Nama pada skor lama tidak berubah.',
-  retro: 'Retro', modern: 'Modern', realistic: 'Pinball', 'tech-noir': 'Industrial',
+  retro: 'Retro', modern: 'Modern', pinball: 'Pinball', 'industrial': 'Industrial',
   relaxed: 'Santai', arcade: 'Arkade', selection: '{style} / {mode}',
   menus: 'Menu pemain', gameStatus: 'Status permainan', inPlay: 'Dalam permainan', playfield: 'Arena Brickwave',
   canvasRequired: 'Brickwave memerlukan peramban yang mendukung Canvas.', abilities: 'Kemampuan level',

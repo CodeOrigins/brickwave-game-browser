@@ -49,7 +49,7 @@ def walnut():
     for x in (28, 34, w - 34, w - 28):
         pen.line((x, 0, x, h), "#0e0b07", 3)
         pen.line((x - 2, 0, x - 2, h), "#705030")
-    save(im, "realistic", "walnut")
+    save(im, "pinball", "walnut")
 
 
 def lacquer():
@@ -104,7 +104,7 @@ def lacquer():
     wash(im, 170, 18, 700, 320, "#ffe197", 21)
     for i in range(44):
         pen.rectangle((i, i, n - i - 1, n - i - 1), outline=(0, 5, 7, round(198 * (1 - i / 44) ** 3)))
-    save(grain(im, 5), "realistic", "lacquer")
+    save(grain(im, 5), "pinball", "lacquer")
 
 
 def tower(pen, x, y):
@@ -283,7 +283,7 @@ def workshop(w, h, court):
             pen.line((x, y, x + ri(1, 19), y + ri(-2, 2)), (199, 162, 121, ri(5, 34)))
     for i in range(52):
         pen.rectangle((i, i, w - i - 1, h - i - 1), outline=(0, 3, 9, round(118 * (1 - i / 52) ** 2)))
-    save(grain(im, 3), "tech-noir", "glass" if court else "workshop")
+    save(grain(im, 3), "industrial", "glass" if court else "workshop")
 
 
 if __name__ == "__main__":

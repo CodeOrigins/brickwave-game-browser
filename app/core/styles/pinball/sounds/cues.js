@@ -17,7 +17,7 @@ function knock(hz, at = 0, gain = .16) {
   return [at, .12, hz * 2.8, hz, 'sine', gain, .001, .022];
 }
 
-const REALISTIC_CUES = {
+const PINBALL_CUES = {
   launch: [knock(237), ...strike(1117, .09, .16, .009), grit(0, 5300, .039, .13)],
   wall: [...strike(1241, .074, .069), ...strike(286, .029, .041)],
   paddle: [knock(121, 0, .203), ...strike(598, .081, .104), grit(0, 3500, .034, .1)],

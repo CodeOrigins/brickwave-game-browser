@@ -1,6 +1,6 @@
 'use strict';
 
-const REALISTIC = courtArt({
+const PINBALL = courtArt({
   controls: VECTOR_CONTROLS,
   feature: { box: rounded, gold: '#ffdb73', ink: '#151e20', cap: 'round',
     font: 'bold 19px monospace', statusFont: 'bold 23px monospace' },

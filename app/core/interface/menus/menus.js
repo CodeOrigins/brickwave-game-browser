@@ -19,8 +19,8 @@ document.querySelector('main').insertAdjacentHTML('beforebegin', `
         <legend><b data-text="style"></b> <span data-text="lookSound"></span></legend>
         <button type="button" data-style="retro" data-text="retro" aria-pressed="true"></button>
         <button type="button" data-style="modern" data-text="modern" aria-pressed="false"></button>
-        <button type="button" data-style="realistic" data-text="realistic" aria-pressed="false"></button>
-        <button type="button" data-style="tech-noir" data-text="tech-noir" aria-pressed="false"></button>
+        <button type="button" data-style="pinball" data-text="pinball" aria-pressed="false"></button>
+        <button type="button" data-style="industrial" data-text="industrial" aria-pressed="false"></button>
       </fieldset>
       <fieldset>
         <legend data-text="difficulty"></legend>
@@ -52,6 +52,7 @@ const optionsStorageStatus = document.querySelector('#options-storage-status');
 const languageSelect = document.querySelector('#player-language');
 const languageStorageStatus = document.querySelector('#language-storage-status');
 const OPTIONS_KEY = 'brickwave.options.v1';
+const RENAMED_STYLES = { realistic: 'pinball', 'tech-noir': 'industrial' };
 let optionsNotice, languageNotice;
 
 function readOptions() {
@@ -59,8 +60,24 @@ function readOptions() {
     const raw = window.localStorage.getItem(OPTIONS_KEY);
     if (raw === null) return;
     const saved = JSON.parse(raw);
+    let migrated = false;
+    if (typeof saved?.style === 'string' && Object.hasOwn(RENAMED_STYLES, saved.style)) {
+      saved.style = RENAMED_STYLES[saved.style];
+      migrated = true;
+    }
     if (['style', 'mode'].every(key => typeof saved?.[key] === 'string' &&
-      choices.some(button => button.dataset[key] === saved[key]))) return saved;
+      choices.some(button => button.dataset[key] === saved[key]))) {
+      if (migrated) {
+        try {
+          window.localStorage.setItem(OPTIONS_KEY, JSON.stringify(saved));
+          optionsNotice = undefined;
+        } catch (error) {
+          if (!(error instanceof DOMException)) throw error;
+          optionsNotice = 'optionsWrite';
+        }
+      }
+      return saved;
+    }
   } catch (error) {
     if (error instanceof DOMException) {
       optionsNotice = 'optionsRead';

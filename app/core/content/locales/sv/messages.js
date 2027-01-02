@@ -5,7 +5,7 @@ messagesByLanguage.sv = {
   anonymous: 'Anonym', done: 'Klar', close: 'Stäng', cancel: 'Avbryt', restart: 'Börja om',
   style: 'Stil', lookSound: 'Utseende och ljud', difficulty: 'Svårighetsgrad', language: 'Språk', apply: 'Verkställ',
   optional: 'Valfritt', nameNote: 'Används för nya lokala rekord. Tidigare resultat behåller sina namn.',
-  retro: 'Retro', modern: 'Modern', realistic: 'Flipper', 'tech-noir': 'Industriell',
+  retro: 'Retro', modern: 'Modern', pinball: 'Flipper', 'industrial': 'Industriell',
   relaxed: 'Avslappnat', arcade: 'Arkad', selection: '{style} / {mode}',
   menus: 'Spelmenyer', gameStatus: 'Spelstatus', inPlay: 'I spel', playfield: 'Brickwaves spelplan',
   canvasRequired: 'Brickwave kräver en webbläsare med stöd för Canvas.', abilities: 'Banförmågor',

@@ -31,7 +31,7 @@
   font-size: 14px;
 }
 [data-look="modern"] #lab-panel { --lab-surface: #11243a; --lab-line: #526780; }
-[data-look="realistic"] #lab-panel, [data-look="tech-noir"] #lab-panel {
+[data-look="pinball"] #lab-panel, [data-look="industrial"] #lab-panel {
   --lab-surface: var(--surface);
   --lab-line: var(--line);
 }

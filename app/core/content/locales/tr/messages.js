@@ -5,7 +5,7 @@ messagesByLanguage.tr = {
   anonymous: 'Anonim', done: 'Bitti', close: 'Kapat', cancel: 'Vazgeç', restart: 'Yeniden başlat',
   style: 'Stil', lookSound: 'Görünüm ve ses', difficulty: 'Zorluk', language: 'Dil', apply: 'Uygula',
   optional: 'İsteğe bağlı', nameNote: 'Yeni yerel rekorlarda kullanılır. Eski skorlardaki adlar değişmez.',
-  retro: 'Retro', modern: 'Modern', realistic: 'Pinball', 'tech-noir': 'Endüstriyel',
+  retro: 'Retro', modern: 'Modern', pinball: 'Pinball', 'industrial': 'Endüstriyel',
   relaxed: 'Rahat', arcade: 'Arcade', selection: '{style} / {mode}',
   menus: 'Oyuncu menüleri', gameStatus: 'Oyun durumu', inPlay: 'Oyunda', playfield: 'Brickwave oyun alanı',
   canvasRequired: 'Brickwave, Canvas destekleyen bir tarayıcı gerektirir.', abilities: 'Bölüm yetenekleri',

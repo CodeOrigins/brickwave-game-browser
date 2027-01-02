@@ -5,7 +5,7 @@ messagesByLanguage.it = {
   anonymous: 'Anonimo', done: 'Fatto', close: 'Chiudi', cancel: 'Annulla', restart: 'Ricomincia',
   style: 'Stile', lookSound: 'Aspetto e suoni', difficulty: 'Difficoltà', language: 'Lingua', apply: 'Applica',
   optional: 'Facoltativo', nameNote: 'Usato per i nuovi record locali. I risultati precedenti mantengono il nome.',
-  retro: 'Retrò', modern: 'Moderno', realistic: 'Flipper', 'tech-noir': 'Industriale',
+  retro: 'Retrò', modern: 'Moderno', pinball: 'Flipper', 'industrial': 'Industriale',
   relaxed: 'Rilassato', arcade: 'Arcade', selection: '{style} / {mode}',
   menus: 'Menu di gioco', gameStatus: 'Stato della partita', inPlay: 'In gioco', playfield: 'Campo di Brickwave',
   canvasRequired: 'Brickwave richiede un browser con supporto Canvas.', abilities: 'Abilità del livello',

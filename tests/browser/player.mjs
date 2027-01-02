@@ -13,7 +13,7 @@ const shot = async (b, name) => writeFileSync(join(directory, `${name}.png`), aw
 const active = b => b.evaluate('document.activeElement.id');
 const phase = b => b.evaluate('game.phase');
 const records = { entry, menus: [], busy: [], scores: [], failures: [] };
-const labels = { retro: 'Retro', modern: 'Modern', realistic: 'Pinball', 'tech-noir': 'Industrial' };
+const labels = { retro: 'Retro', modern: 'Modern', pinball: 'Pinball', 'industrial': 'Industrial' };
 const checked = b => {
   assert.deepEqual(b.errors, []);
   assert.ok(b.requests.every(request => request.startsWith('file:')));
@@ -469,7 +469,7 @@ try {
       checked(b);
     }, { profile });
     records.reopens = [];
-    for (const [style, mode] of [['retro', 'relaxed'], ['realistic', 'relaxed'], ['tech-noir', 'arcade']]) {
+    for (const [style, mode] of [['retro', 'relaxed'], ['pinball', 'relaxed'], ['industrial', 'arcade']]) {
       await withChrome(async b => {
         await b.open();
         await b.chooseOptions({ style, mode });

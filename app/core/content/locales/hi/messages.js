@@ -5,7 +5,7 @@ messagesByLanguage.hi = {
   anonymous: 'अनाम', done: 'हो गया', close: 'बंद करें', cancel: 'रद्द करें', restart: 'फिर शुरू करें',
   style: 'शैली', lookSound: 'दृश्य और ध्वनि', difficulty: 'कठिनाई', language: 'भाषा', apply: 'लागू करें',
   optional: 'वैकल्पिक', nameNote: 'यह नाम नए स्थानीय रिकॉर्ड में दिखेगा। पुराने स्कोर के नाम नहीं बदलेंगे।',
-  retro: 'रेट्रो', modern: 'आधुनिक', realistic: 'पिनबॉल', 'tech-noir': 'औद्योगिक',
+  retro: 'रेट्रो', modern: 'आधुनिक', pinball: 'पिनबॉल', 'industrial': 'औद्योगिक',
   relaxed: 'आराम से', arcade: 'आर्केड', selection: '{style} / {mode}',
   menus: 'खिलाड़ी मेनू', gameStatus: 'खेल की स्थिति', inPlay: 'खेल में', playfield: 'Brickwave का खेल क्षेत्र',
   canvasRequired: 'Brickwave के लिए Canvas समर्थित ब्राउज़र चाहिए।', abilities: 'स्तर की क्षमताएँ',

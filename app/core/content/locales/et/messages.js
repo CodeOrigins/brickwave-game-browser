@@ -5,7 +5,7 @@ messagesByLanguage.et = {
   anonymous: 'Anonüümne', done: 'Valmis', close: 'Sulge', cancel: 'Loobu', restart: 'Alusta uuesti',
   style: 'Stiil', lookSound: 'Ilme ja heli', difficulty: 'Raskusaste', language: 'Keel', apply: 'Rakenda',
   optional: 'Valikuline', nameNote: 'Kasutatakse uute kohalike rekordite juures. Varasemad nimed ei muutu.',
-  retro: 'Retro', modern: 'Moodne', realistic: 'Flipper', 'tech-noir': 'Tööstuslik',
+  retro: 'Retro', modern: 'Moodne', pinball: 'Flipper', 'industrial': 'Tööstuslik',
   relaxed: 'Rahulik', arcade: 'Arkaad', selection: '{style} / {mode}',
   menus: 'Mängumenüüd', gameStatus: 'Mängu olek', inPlay: 'Mängus', playfield: 'Brickwave’i mänguväli',
   canvasRequired: 'Brickwave vajab Canvas-toega veebilehitsejat.', abilities: 'Taseme võimed',

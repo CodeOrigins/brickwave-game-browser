@@ -5,7 +5,7 @@ messagesByLanguage.is = {
   anonymous: 'Nafnlaus', done: 'Lokið', close: 'Loka', cancel: 'Hætta við', restart: 'Byrja aftur',
   style: 'Stíll', lookSound: 'Útlit og hljóð', difficulty: 'Erfiðleikastig', language: 'Tungumál', apply: 'Nota',
   optional: 'Valfrjálst', nameNote: 'Notað fyrir ný staðbundin met. Nöfn eldri úrslita haldast óbreytt.',
-  retro: 'Retro', modern: 'Nútímalegt', realistic: 'Kúluspil', 'tech-noir': 'Iðnaðarstíll',
+  retro: 'Retro', modern: 'Nútímalegt', pinball: 'Kúluspil', 'industrial': 'Iðnaðarstíll',
   relaxed: 'Rólegt', arcade: 'Spilasalur', selection: '{style} / {mode}',
   menus: 'Leikvalmyndir', gameStatus: 'Staða leiks', inPlay: 'Í leik', playfield: 'Leiksvæði Brickwave',
   canvasRequired: 'Brickwave þarf vafra sem styður Canvas.', abilities: 'Hæfileikar borðsins',

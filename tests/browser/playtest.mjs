@@ -458,7 +458,7 @@ await withChrome(async ({ open, product, resize, evaluate, screenshot, requests,
     assert.deepEqual(errors, []);
     assert.ok(requests.every(url => url.startsWith('file:')));
     const backgrounds = { retro: ['dusk', 'lake'], modern: ['current', 'undertow'],
-      realistic: ['walnut', 'lacquer'], 'tech-noir': ['workshop', 'glass'] };
+      pinball: ['walnut', 'lacquer'], 'industrial': ['workshop', 'glass'] };
     for (const image of backgrounds[style]) assert.ok(requests.includes(`file:${image}.png`));
     assert.ok(resources.every(r => r.finished && r.status === 200), 'Unfinished or failed local load');
     assert.equal(requests.filter(r => r === 'file:index.html').length, 1);

@@ -87,7 +87,7 @@ for (const style of looks) await withChrome(async b => {
   assert.ok(b.requests.every(url => url.startsWith('file:')));
 });
 writeFileSync(join(directory, 'relief.json'), JSON.stringify(record, null, 2) + '\n');
-for (const style of ['realistic', 'tech-noir']) for (const t of [320, 640]) {
+for (const style of ['pinball', 'industrial']) for (const t of [320, 640]) {
   for (const [name, { top, left, bottom, right, diagonal }] of Object.entries(record.styles[style][t])) {
     const id = `${style} ${t}ms ${name}`;
     for (const [lit, shade] of [[top, bottom], [left, right]]) {
