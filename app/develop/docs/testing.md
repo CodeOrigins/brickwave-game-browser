@@ -62,12 +62,12 @@ The IDs `realistic` and `tech-noir` select **Pinball** and **Industrial**.
 These IDs are also used in saved style settings.
 The harness launches headless Chrome with a disposable profile, disables
 networking before `file:` navigation and mutes the device, not the audio
-graph. `develop` is the default. Leave `BRICKWAVE_PLAYER` unset for
+graph. `develop` is the default. Leave `BRICKWAVE_GAME_DIR` unset for
 source checks. The selectors check the actual art, motion, cue bank and
 mode. A staged approach is not a real-time tour. Run parity and sound
 as described in the sections below.
 
-[Player](../../../tests/browser/player.mjs) switches through all looks by
+[Player menus and preferences](../../../tests/browser/player.mjs) switches through all looks by
 keyboard and mouse, reloads during play and checks the selected buttons,
 bank, exact user-facing names, saved IDs and fresh campaign. It also covers malformed and obsolete options,
 denied writes, recovery, reopening the same file and observing a different
@@ -216,7 +216,7 @@ analyser measurements are not a listening test.
 
 ## Distribution checks
 
-These checks cover the standalone player build. They are separate from
+These checks cover the standalone game build. They are separate from
 routine source development, which needs no package build or npm install.
 Gameplay tours, localization, relief, both parity checks, offline signals,
 and touch share a pool of eight workers by default. Pass
@@ -252,9 +252,9 @@ containing `geometry`, `parity-relaxed`, `parity-arcade`, `relief` and
 comparisons. Inspect `matrix.json`, individual logs and screenshots;
 live browser play and deterministic fixtures are reported separately.
 
-## Isolated raw player
+## Test the game in isolation
 
-To test the raw player away from its source, create a **new** writable
+To test the unbuilt game away from its source, create a **new** writable
 system temporary directory outside the project. Copy only the regular
 `core` tree, not links, developer files, profiles or test output. Keep
 `$out` in the project.

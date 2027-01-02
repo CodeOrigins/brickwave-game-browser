@@ -214,7 +214,7 @@ async function journey() {
         return values;
       })()`);
       assert.deepEqual(report.controlledFallback, ['Launch', '2 lives', 'Move, serve and aim']);
-      if (entry === 'develop' && !process.env.BRICKWAVE_PLAYER) {
+      if (entry === 'develop' && !process.env.BRICKWAVE_GAME_DIR) {
         await b.press('Digit2');
         assert.deepEqual(await b.evaluate('[game === preview, document.querySelector("#name").textContent]'),
           [true, await b.evaluate('messagesByLanguage.pl["board.crosswinds"]')]);

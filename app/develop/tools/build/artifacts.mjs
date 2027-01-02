@@ -4,8 +4,8 @@ import { lstatSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 export const project = resolve(import.meta.dirname, '..', '..', '..', '..');
-export const version = JSON.parse(readFileSync(join(import.meta.dirname, 'package.json'), 'utf8')).version;
-export const playerFolder = 'brickwave';
+export const version = readFileSync(join(import.meta.dirname, 'VERSION'), 'utf8').trim();
+export const gameFolder = 'brickwave';
 export const outputRoot = join(project, 'dist', version);
 export const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 export const metadata = bytes => ({ bytes: bytes.length, sha256: digest(bytes) });
@@ -14,7 +14,7 @@ export const notice = path => /^(?:licen[cs]e|copying|notice)(?:\.(?:txt|md|html
 function checkPath(name) {
   assert.ok(name.split('/').every(part =>
     /^[a-z0-9_-][a-z0-9_.-]*$/i.test(part) && !part.endsWith('.') &&
-    !/^(?:con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\.|$)/i.test(part)), `Unsafe player path: ${name}`);
+    !/^(?:con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\.|$)/i.test(part)), `Unsafe game path: ${name}`);
 }
 
 export function assertDirectory(path) {
@@ -50,11 +50,11 @@ function checkBytes(bytes, expected, path) {
   assert.deepEqual(metadata(bytes), { bytes: expected.bytes, sha256: expected.sha256 }, `Payload mismatch: ${path}`);
 }
 
-export function verifyPlayer(root, files) {
+export function verifyGame(root, files) {
   const names = files.map(file => file.path);
   assert.ok(names.includes('index.html'), 'Manifest does not include index.html');
-  assert.equal(new Set(names.map(name => name.toLowerCase())).size, names.length, 'Duplicate player paths');
-  assert.deepEqual(listFiles(root, { rejectEmpty: true }), names, 'Player has missing or extra files');
+  assert.equal(new Set(names.map(name => name.toLowerCase())).size, names.length, 'Duplicate game paths');
+  assert.deepEqual(listFiles(root, { rejectEmpty: true }), names, 'Game has missing or extra files');
   for (const file of files) checkBytes(readFileSync(join(root, file.path)), file, file.path);
 }
 
@@ -63,13 +63,13 @@ export function verifyArtifacts(root, { allowPreviousFolder = false } = {}) {
   assertDirectory(root);
   const entries = readdirSync(root).sort();
   // Accept the pre-handoff layout only as an existing, verified replacement.
-  const folder = allowPreviousFolder && entries.includes('player') ? 'player' : playerFolder;
+  const folder = allowPreviousFolder && entries.includes('player') ? 'player' : gameFolder;
   assert.deepEqual(entries, ['manifest.json', folder].sort(),
     `Unexpected files in ${root}; refusing to replace or verify it`);
   assertFile(join(root, 'manifest.json'));
   const manifest = JSON.parse(readFileSync(join(root, 'manifest.json'), 'utf8'));
   assert.equal(manifest.schemaVersion, 1, 'Unsupported manifest format');
   assert.equal(manifest.version, version, 'Manifest version mismatch');
-  verifyPlayer(join(root, folder), manifest.files);
+  verifyGame(join(root, folder), manifest.files);
   return { manifest };
 }

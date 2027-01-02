@@ -7,7 +7,7 @@ import { landing } from './pilot.mjs';
 
 const [directory, folder, target] = process.argv.slice(2);
 assert.ok(directory && folder && (target === undefined || target === '--runtime'),
-  'Usage: node tests\\browser\\portable.mjs output-directory player-folder [--runtime]');
+  'Usage: node tests\\browser\\portable.mjs output-directory game-folder [--runtime]');
 const project = resolve(import.meta.dirname, '..', '..');
 const source = join(project, 'app', 'core');
 const copy = realpathSync(folder);
@@ -31,7 +31,7 @@ if (!target) {
 mkdirSync(directory, { recursive: true });
 const profile = mkdtempSync(join(project, '.playtest-copy-'));
 const record = {
-  copied, method: 'Open the specified player directly, offline before navigation. Trusted controls, live Web Audio and the same fresh profile across exits for the campaign.',
+  copied, method: 'Open the specified game directly, offline before navigation. Trusted controls, live Web Audio and the same fresh profile across exits for the campaign.',
   sessions: [], examples: []
 };
 const shot = async (b, name) => writeFileSync(join(directory, `${name}.png`), await b.screenshot());
@@ -258,7 +258,7 @@ try {
   }, { profile });
   for (const style of looks) await withChrome(b => examples(b, style));
   record.passed = true;
-  console.log('Player:', copied.length, 'files, all four styles, live sound, illustrated rules, lock recovery, scores on reopen and simulated storage denial.');
+  console.log('Game:', copied.length, 'files, all four styles, live sound, illustrated rules, lock recovery, scores on reopen and simulated storage denial.');
 } finally {
   writeFileSync(join(directory, 'portable.json'), JSON.stringify(record, null, 2) + '\n');
   rmSync(profile, { recursive: true, maxRetries: 6, retryDelay: 150 });

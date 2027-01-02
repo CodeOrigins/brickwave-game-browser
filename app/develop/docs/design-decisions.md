@@ -5,11 +5,11 @@
 ## Required boundaries
 
 The [project architecture](architecture.md)
-requires an offline, movable player folder and development tools that
+requires an offline, movable game folder and development tools that
 use the real game. Consequences in this implementation:
 
 - **One game, two entries.** The [development page](../index.html) adds
-  scripts to the same [player inputs](../../core/index.html). A hidden
+  scripts to the same [game inputs](../../core/index.html). A hidden
   tools button in core would still ship the developer code. Separate
   instances let experiments consume their own draws and finish without
   qualifying for the [campaign table](../../core/interface/high-scores/rankings.js).
@@ -25,7 +25,7 @@ use the real game. Consequences in this implementation:
   not spend gameplay randomness.
 - **Two audiences.** One [player guide](../../core/content/docs/guide.js)
   drives all four looks offline. These implementation notes are not runtime
-  inputs. Changing player text still changes what ships.
+  inputs. Changing in-game text still changes what ships.
 
 ## Implementation choices and trade-offs
 
