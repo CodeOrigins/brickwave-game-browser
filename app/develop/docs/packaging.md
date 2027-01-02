@@ -21,8 +21,9 @@ Then run **one command** from the Brickwave root:
 node .\app\develop\tools\build\build.mjs
 ```
 
-The game version comes from `app\develop\tools\build\VERSION`. Update that
-single file when assigning the next game version.
+Set the game version in `app\core\version.js` by editing the `gameVersion`
+declaration. Both launchers, the build and release checks read this value.
+The standalone game loads it locally from `app\core`.
 On exit `0`, open `dist\<version>\brickwave\index.html` directly. Keep the
 assets beside it. The game needs no Node, Chrome, build, server or
 connection to play. Choose **Options > Language > Apply** for any of 22 languages;

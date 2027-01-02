@@ -11,19 +11,19 @@ import { minify as minifyHtml } from 'html-minifier-terser';
 import { minify as minifyJs } from 'terser';
 import { checkOffline } from '../../../../tests/browser/package-smoke.mjs';
 import {
-  assertDirectory, assertFile, gameFolder, listFiles, metadata, notice, outputRoot, project,
-  verifyArtifacts, version
+  assertDirectory, assertFile, gameFolder, listFiles, metadata, notice, outputRoot, parseVersion, project,
+  verifyArtifacts, version, versionFile
 } from './artifacts.mjs';
 
 const corePrefix = 'app/core/';
 const buildPrefix = 'app/develop/tools/build/';
-const tooling = ['VERSION', 'artifacts.mjs', 'build.mjs', 'package.json', 'package-lock.json']
+const tooling = ['artifacts.mjs', 'build.mjs', 'package.json', 'package-lock.json']
   .map(name => buildPrefix + name)
   .concat(['tests/browser/chrome.mjs', 'tests/browser/localized-help.mjs', 'tests/browser/package-smoke.mjs']);
 const dist = dirname(outputRoot);
 const git = (...args) => execFileSync('git', ['-C', project, ...args], { encoding: 'utf8' });
 const legal = /@(?:license|preserve)|copyright|^!/i;
-const include = path => path === 'index.html' || path === 'main.js' || path === 'favicon.svg' || notice(path) ||
+const include = path => ['index.html', 'main.js', 'version.js', 'favicon.svg'].includes(path) || notice(path) ||
   /^(?:content\/(?:docs|levels|locales)|interface|logic|styles\/(?:retro|modern|realistic|tech-noir))\/.+\.(?:js|css)$/.test(path) ||
   /^styles\/(?:retro|modern|realistic|tech-noir)\/backgrounds\/[^/]+\.png$/.test(path) ||
   /^styles\/retro\/fonts\/[^/]+\.woff$/.test(path);
@@ -80,6 +80,7 @@ async function prepare(root) {
   const provenance = gitInputs();
   const inputs = new Map([...names.map(path => corePrefix + path), ...tooling].sort()
     .map(path => [path, inputBytes(path)]));
+  assert.equal(parseVersion(inputs.get(versionFile).toString('utf8')), version, 'Game version changed during the build');
   const files = [];
   const sizes = {};
   for (const path of names) {
@@ -122,7 +123,6 @@ async function moveBuildDirectory(from, to) {
 
 async function build() {
   assert.equal(process.cwd(), project, 'Run the build from the Brickwave project root');
-  assert.match(version, /^\d+\.\d+\.\d+$/, 'Expected a numeric version in the build VERSION file');
   mkdirSync(dist, { recursive: true });
   assertDirectory(dist);
   const lock = join(dist, `.${version}.lock`);
@@ -144,7 +144,7 @@ async function build() {
       promoted = true;
       const { manifest } = verifyArtifacts(outputRoot);
       const names = manifest.files.map(file => file.path);
-      const folder = await checkOffline(join(outputRoot, gameFolder), names);
+      const folder = await checkOffline(join(outputRoot, gameFolder), names, manifest.version);
       assert.deepEqual(verifyArtifacts(outputRoot).manifest, manifest);
       verifyInputs();
       return { version, game: join('dist', version, gameFolder, 'index.html'),

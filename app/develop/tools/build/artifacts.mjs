@@ -4,12 +4,19 @@ import { lstatSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 export const project = resolve(import.meta.dirname, '..', '..', '..', '..');
-export const version = readFileSync(join(import.meta.dirname, 'VERSION'), 'utf8').trim();
+export const versionFile = 'app/core/version.js';
+export const version = parseVersion(readFileSync(join(project, versionFile), 'utf8'));
 export const gameFolder = 'brickwave';
 export const outputRoot = join(project, 'dist', version);
 export const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 export const metadata = bytes => ({ bytes: bytes.length, sha256: digest(bytes) });
 export const notice = path => /^(?:licen[cs]e|copying|notice)(?:\.(?:txt|md|html))?$/i.test(path);
+
+export function parseVersion(source) {
+  const match = /^const gameVersion *= *'([0-9]+\.[0-9]+\.[0-9]+)';$/.exec(source.trim());
+  assert.ok(match, `${versionFile} must declare gameVersion as a numeric X.Y.Z string`);
+  return match[1];
+}
 
 function checkPath(name) {
   assert.ok(name.split('/').every(part =>

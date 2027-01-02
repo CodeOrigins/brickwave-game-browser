@@ -4,12 +4,13 @@ import { setTimeout as wait } from 'node:timers/promises';
 import { loadFavicon, looks, withChrome } from './chrome.mjs';
 import { verifyLocalizedHelp } from './localized-help.mjs';
 
-export function checkOffline(root, names) {
+export function checkOffline(root, names, version) {
   return withChrome(async browser => {
     const { open, resize, evaluate, resources, errors, product, chooseOptions, press, click } = browser;
     await resize(1024, 768);
     await open(join(root, 'index.html'));
     assert.deepEqual(await evaluate('[location.protocol, navigator.onLine, game.phase]'), ['file:', false, 'ready']);
+    assert.equal(await evaluate('gameVersion'), version, 'Game version differs from its manifest');
     await loadFavicon(evaluate);
     const initial = await evaluate('JSON.stringify(game)');
     for (const key of ['KeyL', 'KeyR', 'Digit1', 'Digit2', 'Digit3']) await press(key);

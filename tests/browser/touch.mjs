@@ -173,9 +173,11 @@ async function inputRecovery(b) {
   await touch(b, 'touchStart', start, cancelTap);
   await touch(b, 'touchMove', { ...start, x: start.x + 30 }, cancelTap);
   await touch(b, 'touchCancel');
+  // Chrome can acknowledge touchCancel before delivering the DOM pointercancel events.
+  await until(b, 'steering === null && target === null && touchTaps.size === 0',
+    'Touch cancellation left queued input');
   row.canceled = await playState(b);
   assert.deepEqual([row.canceled.phase, row.canceled.target], ['playing', null]);
-  assert.equal(await b.evaluate('steering === null && !touchTaps.size'), true);
   await touch(b, 'touchStart', start);
   await touch(b, 'touchMove', { ...start, x: start.x + 45 });
   const pointerId = await b.evaluate('steering.id');
