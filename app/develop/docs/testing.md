@@ -2,11 +2,12 @@
 
 [Architecture](architecture.md) | [Development](development.md) | [Hit trace](interactions.md) | [Packaging](packaging.md)
 
-Use PowerShell from `games\brickwave\browser`. The game needs only a browser.
+Use PowerShell 7 (`pwsh`) from the Brickwave project root. The game needs only a browser.
 For checks use Node 24 and desktop Chrome (verified with Node 24.22.3
 and Chrome 159). No npm install is needed for source checks. The [browser harness](../../../tests/browser/chrome.mjs)
-defaults to Chrome under `%ProgramFiles%\Google\Chrome\Application`;
-set `$env:CHROME_PATH` to the executable if it is elsewhere. Only the
+looks for Chrome in the standard Windows and macOS install locations and
+for Chrome or Chromium on the Linux `PATH`. Set `$env:CHROME_PATH` to the
+executable if it is elsewhere. Only the
 [art generators](development.md#where-to-make-a-change) require Python
 with Pillow (`paint.py`, `finishes.py`) or fontTools (`lettering.py`).
 
@@ -16,42 +17,42 @@ Use a **fresh** output directory per attempt. Stop on a nonzero exit
 and keep the failed attempt's output for diagnosis.
 
 ```powershell
-node --test .\tests\unit\game.test.cjs .\tests\unit\lab.test.cjs .\tests\unit\scores.test.cjs
+node --test ./tests/unit/game.test.cjs ./tests/unit/lab.test.cjs ./tests/unit/scores.test.cjs
 $out = Join-Path '.scratch' ([guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $out | Out-Null
 $looks = 'retro','modern','realistic','tech-noir'
 $modes = 'relaxed','arcade'
 foreach ($entry in 'core','develop') {
   $env:BRICKWAVE_ENTRY = $entry
-  $p = "$out\$entry"
+  $p = "$out/$entry"
   foreach ($look in $looks) {
     foreach ($mode in $modes) {
       foreach ($task in 'controls','tour') {
-        node .\tests\browser\playtest.mjs $task $mode "$p\$task-$look-$mode" $look
+        node ./tests/browser/playtest.mjs $task $mode "$p/$task-$look-$mode" $look
         if ($LASTEXITCODE) { throw "$entry $task $look $mode" }
       }
-      node .\tests\browser\restart.mjs "$p\restart-$look-$mode" $look $mode
+      node ./tests/browser/restart.mjs "$p/restart-$look-$mode" $look $mode
       if ($LASTEXITCODE) { throw "$entry restart $look $mode" }
     }
     foreach ($task in 'mouse','scenes','encounters','outcomes') {
-      node ".\tests\browser\$task.mjs" "$p\$task-$look" $look
+      node "./tests/browser/$task.mjs" "$p/$task-$look" $look
       if ($LASTEXITCODE) { throw "$entry $task $look" }
     }
   }
   foreach ($task in 'player','geometry','materials') {
-    node ".\tests\browser\$task.mjs" "$p\$task"
+    node "./tests/browser/$task.mjs" "$p/$task"
     if ($LASTEXITCODE) { throw "$entry $task" }
   }
 }
 $env:BRICKWAVE_ENTRY = 'develop'
-$p = "$out\develop"
-node .\tests\browser\catalog.mjs "$p\catalog"
-node .\tests\browser\preview.mjs "$p\preview"
+$p = "$out/develop"
+node ./tests/browser/catalog.mjs "$p/catalog"
+node ./tests/browser/preview.mjs "$p/preview"
 foreach ($mode in $modes) {
-  node .\tests\browser\lab-parity.mjs "$p\lab-parity-$mode" $mode
+  node ./tests/browser/lab-parity.mjs "$p/lab-parity-$mode" $mode
   if ($LASTEXITCODE) { throw "Lab replay $mode" }
   foreach ($look in $looks) {
-    node .\tests\browser\lab.mjs "$p\lab-$look-$mode" $look $mode
+    node ./tests/browser/lab.mjs "$p/lab-$look-$mode" $look $mode
     if ($LASTEXITCODE) { throw "Lab $look $mode" }
   }
 }
@@ -82,8 +83,8 @@ fresh evidence directories for both entries:
 ```powershell
 foreach ($entry in 'core','develop') {
   $env:BRICKWAVE_ENTRY = $entry
-  node .\tests\browser\localization.mjs "$out\$entry-languages" journey
-  node .\tests\browser\localization.mjs "$out\$entry-language-layout" matrix
+  node ./tests/browser/localization.mjs "$out/$entry-languages" journey
+  node ./tests/browser/localization.mjs "$out/$entry-language-layout" matrix
 }
 ```
 
@@ -101,10 +102,10 @@ physical-device tests or native-speaker review.
 
 ```powershell
 $env:BRICKWAVE_ENTRY = 'core'
-node .\tests\browser\touch.mjs "$out\touch-core"
+node ./tests/browser/touch.mjs "$out/touch-core"
 $env:BRICKWAVE_ENTRY = 'develop'
-node .\tests\browser\touch.mjs "$out\touch-develop"
-node .\tests\browser\lab-touch.mjs "$out\lab-touch"
+node ./tests/browser/touch.mjs "$out/touch-develop"
+node ./tests/browser/lab-touch.mjs "$out/lab-touch"
 ```
 
 [Touch](../../../tests/browser/touch.mjs) sends browser touch events into
@@ -132,12 +133,12 @@ signals separately for each entry. For example, with `$out` from above:
 ```powershell
 foreach ($entry in 'core','develop') {
   $env:BRICKWAVE_ENTRY = $entry
-  $before = "$out\before\$entry"
+  $before = "$out/before/$entry"
   foreach ($mode in $modes) {
-    node .\tests\browser\parity.mjs "$before\parity-$mode" $mode
+    node ./tests/browser/parity.mjs "$before/parity-$mode" $mode
   }
-  node .\tests\browser\signals.mjs "$before\signals"
-  node .\tests\browser\relief.mjs "$before\relief"
+  node ./tests/browser/signals.mjs "$before/signals"
+  node ./tests/browser/relief.mjs "$before/relief"
 }
 ```
 
@@ -179,20 +180,20 @@ reference. Without it, every contact-extent assertion must pass.
 ```powershell
 foreach ($entry in 'core','develop') {
   $env:BRICKWAVE_ENTRY = $entry
-  $p = "$out\$entry"
-  $before = "$out\before\$entry"
-  node .\tests\browser\relief.mjs "$p\relief" "$before\relief"
+  $p = "$out/$entry"
+  $before = "$out/before/$entry"
+  node ./tests/browser/relief.mjs "$p/relief" "$before/relief"
   if ($LASTEXITCODE) { throw "$entry relief" }
   foreach ($mode in $modes) {
-    node .\tests\browser\parity.mjs "$p\parity-$mode" $mode "$before\parity-$mode"
+    node ./tests/browser/parity.mjs "$p/parity-$mode" $mode "$before/parity-$mode"
     if ($LASTEXITCODE) { throw "$entry replay $mode" }
   }
-  node .\tests\browser\signals.mjs "$p\signals" "$before\signals"
+  node ./tests/browser/signals.mjs "$p/signals" "$before/signals"
   if ($LASTEXITCODE) { throw "$entry signals" }
 }
 $env:BRICKWAVE_ENTRY = 'develop'
-$s = "$out\develop\signals"
-node .\tests\browser\audio.mjs "$out\develop\audio" "$s\retro" "$s\modern" "$s\realistic" "$s\tech-noir"
+$s = "$out/develop/signals"
+node ./tests/browser/audio.mjs "$out/develop/audio" "$s/retro" "$s/modern" "$s/realistic" "$s/tech-noir"
 ```
 
 [Signals](../../../tests/browser/signals.mjs) renders each selected bank
@@ -237,8 +238,8 @@ and do not rebuild while checks run. Overlapping browser batches can delay
 the live audio clock.
 
 ```powershell
-node --test .\tests\unit\distribution.test.mjs
-node .\tests\browser\package-regression.mjs "$out\package-folder" "$out\core"
+node --test ./tests/unit/distribution.test.mjs
+node ./tests/browser/package-regression.mjs "$out/package-folder" "$out/core"
 ```
 
 The built folder is used for the language journey and all
@@ -262,8 +263,8 @@ system temporary directory outside the project. Copy only the regular
 $name = 'brickwave-' + [guid]::NewGuid().ToString('N')
 $temp = New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) $name) -ErrorAction Stop
 $copy = Join-Path $temp.FullName 'core'
-Copy-Item -LiteralPath .\app\core -Destination $copy -Recurse -ErrorAction Stop
-node .\tests\browser\portable.mjs "$out\isolated" $copy
+Copy-Item -LiteralPath ./app/core -Destination $copy -Recurse -ErrorAction Stop
+node ./tests/browser/portable.mjs "$out/isolated" $copy
 ```
 
 [Portable](../../../tests/browser/portable.mjs) checks the files against

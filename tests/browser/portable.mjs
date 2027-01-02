@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
-import { looks, withChrome } from './chrome.mjs';
+import { loadFavicon, looks, withChrome } from './chrome.mjs';
 import { landing } from './pilot.mjs';
 
 const [directory, folder, target] = process.argv.slice(2);
@@ -195,6 +195,7 @@ async function examples(b, style) {
 try {
   await withChrome(async b => {
     await openCopy(b);
+    await loadFavicon(b.evaluate);
     const initial = await b.evaluate('JSON.stringify(game)');
     record.initialLoads = b.resources.map(r => r.path);
     const hiddenTools = await b.evaluate(`[document.querySelectorAll('[id^="lab-"],[data-trial],[data-lab]').length,
@@ -237,7 +238,8 @@ try {
     await shot(b, 'result');
     await verifyLoads(b);
     assert.deepEqual([...new Set(b.resources.map(r => r.path))].sort(),
-      copied.filter(p => !p.endsWith('.svg') && !/^(?:licen[cs]e|copying|notice)(?:\.|$)/i.test(p)));
+      copied.filter(p => (p === 'favicon.svg' || !p.endsWith('.svg')) &&
+        !/^(?:licen[cs]e|copying|notice)(?:\.|$)/i.test(p)));
   }, { profile });
   await withChrome(async b => {
     await openCopy(b);

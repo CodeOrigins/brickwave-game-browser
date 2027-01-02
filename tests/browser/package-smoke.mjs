@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { join, sep } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
-import { looks, withChrome } from './chrome.mjs';
+import { loadFavicon, looks, withChrome } from './chrome.mjs';
 import { verifyLocalizedHelp } from './localized-help.mjs';
 
 export function checkOffline(root, names) {
@@ -10,6 +10,7 @@ export function checkOffline(root, names) {
     await resize(1024, 768);
     await open(join(root, 'index.html'));
     assert.deepEqual(await evaluate('[location.protocol, navigator.onLine, game.phase]'), ['file:', false, 'ready']);
+    await loadFavicon(evaluate);
     const initial = await evaluate('JSON.stringify(game)');
     for (const key of ['KeyL', 'KeyR', 'Digit1', 'Digit2', 'Digit3']) await press(key);
     assert.equal(await evaluate('JSON.stringify(game)'), initial, 'Developer shortcuts must do nothing');

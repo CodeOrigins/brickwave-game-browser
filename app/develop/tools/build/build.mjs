@@ -20,7 +20,7 @@ const tooling = ['artifacts.mjs', 'build.mjs', 'package.json', 'package-lock.jso
 const dist = dirname(outputRoot);
 const git = (...args) => execFileSync('git', ['-C', project, ...args], { encoding: 'utf8' });
 const legal = /@(?:license|preserve)|copyright|^!/i;
-const include = path => path === 'index.html' || path === 'main.js' || notice(path) ||
+const include = path => path === 'index.html' || path === 'main.js' || path === 'favicon.svg' || notice(path) ||
   /^(?:content\/(?:docs|levels|locales)|interface|logic|styles\/(?:retro|modern|realistic|tech-noir))\/.+\.(?:js|css)$/.test(path) ||
   /^styles\/(?:retro|modern|realistic|tech-noir)\/backgrounds\/[^/]+\.png$/.test(path) ||
   /^styles\/retro\/fonts\/[^/]+\.woff$/.test(path);
@@ -131,7 +131,7 @@ async function build() {
       const folder = await checkOffline(join(outputRoot, playerFolder), names);
       assert.deepEqual(verifyArtifacts(outputRoot).manifest, manifest);
       verifyInputs();
-      return { version, player: `dist\\${version}\\${playerFolder}\\index.html`,
+      return { version, player: join('dist', version, playerFolder, 'index.html'),
         revision: manifest.source.revision, sizes: manifest.sizes,
         files: names.length, offline: folder };
     } catch (error) {
