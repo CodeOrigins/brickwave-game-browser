@@ -105,7 +105,7 @@ async function exercise(root) {
     `browser total ${minutes(finished - started)}`);
   const ordered = Object.fromEntries(checks.map(({ label }) => [label, results[label]]));
   writeFileSync(path('matrix.json'), JSON.stringify({
-    location: `dist\\${manifest.version}\\${playerFolder}\\index.html`,
+    location: `dist/${manifest.version}/${playerFolder}/index.html`,
     browserWorkers: workers,
     seconds: {
       parallel: Math.round((parallelDone - started) / 1000),

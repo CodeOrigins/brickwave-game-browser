@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdtempSync, rmSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { delimiter, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const entry = process.env.BRICKWAVE_ENTRY ?? 'develop';
@@ -32,11 +32,38 @@ export function checkBall(style, sample, threshold = 240) {
   if (style === 'retro' || style === 'modern') assert.ok(center.every(v => v > threshold));
 }
 
+export function loadFavicon(evaluate) {
+  // Headless tabs do not necessarily request icons themselves.
+  return evaluate(`(async () => {
+    const icon = document.querySelector('link[rel~="icon"]');
+    if (icon?.getAttribute('href') !== 'favicon.svg') throw new Error('Missing local player favicon');
+    const image = new Image();
+    image.src = icon.href;
+    await image.decode();
+  })()`);
+}
+
+// CHROME_PATH wins; otherwise use the standard desktop Chrome install for this OS.
+let chromeExecutable;
+function findChrome() {
+  if (process.env.CHROME_PATH) return process.env.CHROME_PATH;
+  const candidates = process.platform === 'win32'
+    ? [process.env.ProgramFiles, process.env['ProgramFiles(x86)'], process.env.LOCALAPPDATA].filter(Boolean)
+      .map(root => join(root, 'Google', 'Chrome', 'Application', 'chrome.exe'))
+    : process.platform === 'darwin'
+      ? ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome']
+      : ['google-chrome', 'google-chrome-stable', 'chromium'].flatMap(name =>
+        (process.env.PATH ?? '').split(delimiter).filter(Boolean).map(folder => join(folder, name)));
+  const found = candidates.find(path => existsSync(path));
+  if (!found) throw new Error('Chrome was not found; set CHROME_PATH to the Chrome executable.');
+  return found;
+}
+
 // Only the new profile is automated. The debugging pipe does not serve the game.
 export async function withChrome(run, { profile: reusedProfile } = {}) {
+  chromeExecutable ??= findChrome();
   const profile = reusedProfile ?? mkdtempSync(join(process.cwd(), '.playtest-'));
-  const chrome = spawn(process.env.CHROME_PATH || join(process.env.ProgramFiles,
-    'Google', 'Chrome', 'Application', 'chrome.exe'), [
+  const chrome = spawn(chromeExecutable, [
     // Silence the test browser's speakers, not the Web Audio graph being measured.
     '--headless', '--mute-audio', '--no-first-run', '--no-default-browser-check',
     '--disable-background-networking', '--remote-debugging-pipe',
