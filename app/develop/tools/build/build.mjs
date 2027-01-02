@@ -1,21 +1,24 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import {
-  lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmdirSync, rmSync, writeFileSync
+  lstatSync, mkdirSync, mkdtempSync, readFileSync, rmdirSync, rmSync, writeFileSync
 } from 'node:fs';
+import { rename } from 'node:fs/promises';
 import { dirname, extname, join } from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
 import CleanCSS from 'clean-css';
 import { minify as minifyHtml } from 'html-minifier-terser';
 import { minify as minifyJs } from 'terser';
 import { checkOffline } from '../../../../tests/browser/package-smoke.mjs';
 import {
-  assertDirectory, assertFile, listFiles, metadata, notice, outputRoot, playerFolder, project,
+  assertDirectory, assertFile, gameFolder, listFiles, metadata, notice, outputRoot, project,
   verifyArtifacts, version
 } from './artifacts.mjs';
 
 const corePrefix = 'app/core/';
 const buildPrefix = 'app/develop/tools/build/';
-const tooling = ['artifacts.mjs', 'build.mjs', 'package.json', 'package-lock.json'].map(name => buildPrefix + name)
+const tooling = ['VERSION', 'artifacts.mjs', 'build.mjs', 'package.json', 'package-lock.json']
+  .map(name => buildPrefix + name)
   .concat(['tests/browser/chrome.mjs', 'tests/browser/localized-help.mjs', 'tests/browser/package-smoke.mjs']);
 const dist = dirname(outputRoot);
 const git = (...args) => execFileSync('git', ['-C', project, ...args], { encoding: 'utf8' });
@@ -82,13 +85,13 @@ async function prepare(root) {
   for (const path of names) {
     const sourceBytes = inputs.get(corePrefix + path);
     const bytes = await minify(path, sourceBytes);
-    const output = join(root, playerFolder, path);
+    const output = join(root, gameFolder, path);
     mkdirSync(dirname(output), { recursive: true });
     writeFileSync(output, bytes, { flag: 'wx' });
     files.push({ path, ...metadata(bytes) });
-    const size = sizes[notice(path) ? 'notice' : extname(path).slice(1)] ??= { original: 0, player: 0 };
+    const size = sizes[notice(path) ? 'notice' : extname(path).slice(1)] ??= { original: 0, built: 0 };
     size.original += sourceBytes.length;
-    size.player += bytes.length;
+    size.built += bytes.length;
   }
   const manifest = {
     schemaVersion: 1, version,
@@ -98,15 +101,28 @@ async function prepare(root) {
   writeFileSync(join(root, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', { flag: 'wx' });
   assert.deepEqual(verifyArtifacts(root).manifest, manifest);
   return () => {
-    assert.deepEqual(selected(), names, 'Player input list changed during the build');
+    assert.deepEqual(selected(), names, 'Game input list changed during the build');
     assert.deepEqual(gitInputs(), provenance, 'Git provenance changed during the build');
     for (const [path, bytes] of inputs) assert.ok(inputBytes(path).equals(bytes), `Build input changed: ${path}`);
   };
 }
 
+async function moveBuildDirectory(from, to) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      await rename(from, to);
+      return;
+    } catch (error) {
+      if (process.platform !== 'win32' || attempt >= 6 ||
+          !['EACCES', 'EBUSY', 'EPERM'].includes(error.code)) throw error;
+      await delay(250 * (attempt + 1));
+    }
+  }
+}
+
 async function build() {
   assert.equal(process.cwd(), project, 'Run the build from the Brickwave project root');
-  assert.match(version, /^\d+\.\d+\.\d+$/, 'Expected a numeric version in the build package.json');
+  assert.match(version, /^\d+\.\d+\.\d+$/, 'Expected a numeric version in the build VERSION file');
   mkdirSync(dist, { recursive: true });
   assertDirectory(dist);
   const lock = join(dist, `.${version}.lock`);
@@ -121,23 +137,23 @@ async function build() {
     try {
       const verifyInputs = await prepare(next);
       if (replaces) {
-        renameSync(outputRoot, previous);
+        await moveBuildDirectory(outputRoot, previous);
         movedPrevious = true;
       }
-      renameSync(next, outputRoot);
+      await moveBuildDirectory(next, outputRoot);
       promoted = true;
       const { manifest } = verifyArtifacts(outputRoot);
       const names = manifest.files.map(file => file.path);
-      const folder = await checkOffline(join(outputRoot, playerFolder), names);
+      const folder = await checkOffline(join(outputRoot, gameFolder), names);
       assert.deepEqual(verifyArtifacts(outputRoot).manifest, manifest);
       verifyInputs();
-      return { version, player: join('dist', version, playerFolder, 'index.html'),
+      return { version, game: join('dist', version, gameFolder, 'index.html'),
         revision: manifest.source.revision, sizes: manifest.sizes,
         files: names.length, offline: folder };
     } catch (error) {
       try {
-        if (promoted) renameSync(outputRoot, next);
-        if (movedPrevious) renameSync(previous, outputRoot);
+        if (promoted) await moveBuildDirectory(outputRoot, next);
+        if (movedPrevious) await moveBuildDirectory(previous, outputRoot);
       } catch (rollbackError) {
         keepStage = true;
         throw new AggregateError([error, rollbackError], `Rollback failed; recover from ${stage}`);

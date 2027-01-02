@@ -4,7 +4,7 @@ import { once } from 'node:events';
 import { closeSync, mkdirSync, openSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { looks } from './chrome.mjs';
-import { assertDirectory, outputRoot, playerFolder, project, verifyArtifacts }
+import { assertDirectory, gameFolder, outputRoot, project, verifyArtifacts }
   from '../../app/develop/tools/build/artifacts.mjs';
 
 const options = process.argv.slice(2);
@@ -32,7 +32,7 @@ async function run(root, { script, label, args }, progress) {
   try {
     const child = spawn(process.execPath, [join(import.meta.dirname, `${script}.mjs`), ...args], {
       cwd: project,
-      env: { ...process.env, BRICKWAVE_ENTRY: 'core', BRICKWAVE_PLAYER: root },
+      env: { ...process.env, BRICKWAVE_ENTRY: 'core', BRICKWAVE_GAME_DIR: root },
       stdio: ['ignore', log, log]
     });
     const [code, signal] = await once(child, 'close');
@@ -105,7 +105,7 @@ async function exercise(root) {
     `browser total ${minutes(finished - started)}`);
   const ordered = Object.fromEntries(checks.map(({ label }) => [label, results[label]]));
   writeFileSync(path('matrix.json'), JSON.stringify({
-    location: `dist/${manifest.version}/${playerFolder}/index.html`,
+    location: `dist/${manifest.version}/${gameFolder}/index.html`,
     browserWorkers: workers,
     seconds: {
       parallel: Math.round((parallelDone - started) / 1000),
@@ -117,4 +117,4 @@ async function exercise(root) {
   assert.ok(Object.values(ordered).every(result => result?.code === 0), `Check failure; see matrix.json in ${output}`);
 }
 
-await exercise(join(outputRoot, playerFolder));
+await exercise(join(outputRoot, gameFolder));

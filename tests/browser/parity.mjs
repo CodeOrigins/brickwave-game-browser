@@ -249,7 +249,7 @@ for (const extra of [false, true]) {
     assert.ok(summary.draws > 1);
     if (before) {
       assert.ok(before.passed);
-      const expected = !process.env.BRICKWAVE_PLAYER && before.resets.length === 2 ? ['retro', 'modern'] : looks;
+      const expected = !process.env.BRICKWAVE_GAME_DIR && before.resets.length === 2 ? ['retro', 'modern'] : looks;
       assert.deepEqual(before.resets.map(reset => reset[5]), expected);
       assert.deepEqual(before.counts, counts);
     }

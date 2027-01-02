@@ -8,8 +8,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 export const entry = process.env.BRICKWAVE_ENTRY ?? 'develop';
 export const looks = ['retro', 'modern', 'realistic', 'tech-noir'];
 if (!['core', 'develop'].includes(entry)) throw new Error('BRICKWAVE_ENTRY must be core or develop');
-const packaged = process.env.BRICKWAVE_PLAYER;
-if (packaged && entry !== 'core') throw new Error('BRICKWAVE_PLAYER requires BRICKWAVE_ENTRY=core');
+const packaged = process.env.BRICKWAVE_GAME_DIR;
+if (packaged && entry !== 'core') throw new Error('BRICKWAVE_GAME_DIR requires BRICKWAVE_ENTRY=core');
 const launcher = packaged ? resolve(packaged, 'index.html') :
   resolve(import.meta.dirname, '..', '..', 'app', entry, 'index.html');
 
@@ -36,7 +36,7 @@ export function loadFavicon(evaluate) {
   // Headless tabs do not necessarily request icons themselves.
   return evaluate(`(async () => {
     const icon = document.querySelector('link[rel~="icon"]');
-    if (icon?.getAttribute('href') !== 'favicon.svg') throw new Error('Missing local player favicon');
+    if (icon?.getAttribute('href') !== 'favicon.svg') throw new Error('Missing local game favicon');
     const image = new Image();
     image.src = icon.href;
     await image.decode();
@@ -150,7 +150,7 @@ export async function withChrome(run, { profile: reusedProfile } = {}) {
     }
     throw new Error(`Navigation incomplete: ${file}`);
   }
-  // Fixture only: set up the same approach without adding a board selector to the player.
+  // Fixture only: set up the same approach without adding a board selector to the game.
   const stageBoard = level => evaluate(`campaign.restart(${level}); showGame(campaign)`);
   const prepareBoard = number => entry === 'develop' ? press(`Digit${number}`) : stageBoard(number - 1);
   const resize = (width, height) => send('Emulation.setDeviceMetricsOverride', {

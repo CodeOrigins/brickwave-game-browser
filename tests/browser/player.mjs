@@ -502,7 +502,7 @@ try {
       }, { profile });
     }
     // A different file: URL may or may not share storage, depending on the browser.
-    if (!process.env.BRICKWAVE_PLAYER) await withChrome(async b => {
+    if (!process.env.BRICKWAVE_GAME_DIR) await withChrome(async b => {
       const other = entry === 'core' ? 'develop' : 'core';
       await b.open(join(import.meta.dirname, '..', '..', 'app', other, 'index.html'));
       records.otherFile = { entry: other, preferences: await b.evaluate('[document.body.dataset.look, game.mode, playerName.value]'),

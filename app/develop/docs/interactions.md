@@ -4,7 +4,7 @@
 
 ## Startup
 
-1. The [player](../../core/index.html) or [development page](../index.html)
+1. The [game](../../core/index.html) or [development page](../index.html)
    loads stylesheets and runs deferred classic scripts in document order.
    Content and the rule groups precede the [Game class](../../core/logic/engine/game.js).
 2. [Screen](../../core/interface/display/screen.js) inserts the court and
@@ -62,7 +62,7 @@
    lock is needed. **Restart** confirms a reset of the current trial.
    The [Lab](../lab/panel.js) selects the preview pointer only while the
    toggle is on. Exit Lab or reload to return to automatic detection;
-   the toggle is neither persisted nor packaged with the player.
+   the toggle is neither persisted nor packaged with the game.
 
 ## Follow a Style change
 

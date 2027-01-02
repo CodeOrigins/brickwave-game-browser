@@ -1,6 +1,5 @@
 {
   "name": "brickwave-local-build",
-  "version": "0.16.0",
   "private": true,
   "engines": {
     "node": ">=24"

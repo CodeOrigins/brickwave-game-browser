@@ -38,7 +38,7 @@ export function checkOffline(root, names) {
     const requested = () => [...new Set(resources.map(load => load.path.split(sep).join('/')))].sort();
     for (let i = 0; i < 100 && resources.some(load => !load.finished) && !errors.length; i++) await wait(20);
     assert.deepEqual(errors, []);
-    assert.deepEqual(requested(), runtime, 'Player runtime files differ from observed requests');
+    assert.deepEqual(requested(), runtime, 'Game runtime files differ from observed requests');
     for (const load of resources) {
       assert.ok(load.protocol === 'file:' && load.finished && load.status === 200, `Invalid local load: ${load.path}`);
     }

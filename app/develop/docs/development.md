@@ -4,10 +4,10 @@
 
 ## Launch and inspect
 
-Double-click [app\core\index.html](../../core/index.html) for the player
+Double-click [app\core\index.html](../../core/index.html) for the game
 or [app\develop\index.html](../index.html) for development. Keep `core`
 beside `develop`. No build or server is needed. Use Options before serving,
-then Launch to play the campaign on either page. For the actual player
+then Launch to play the campaign on either page. For the actual game
 rules use **Help**, not the Lab instructions.
 
 On the local **development** page only:
@@ -43,7 +43,7 @@ for a paired teleporter and `w` for a fixed Wide drop. Read `TYPES`,
 for the full vocabulary and validation. Coordinates are zero-based.
 For example, change Nightfall's `descending` entries to change the starting
 cells; use live, stationary breakables with clear lanes. Check the preview
-and both difficulties. No style edit is needed. Keep player descriptions
+and both difficulties. No style edit is needed. Keep in-game descriptions
 of board order and approved campaign expectations current.
 
 **New behaviour.** Change the appropriate [mechanic](../../core/logic/mechanics)
@@ -57,9 +57,9 @@ hard-code a board name into the mechanic.
 **Different reward.** For a change in points per paid layer use
 [`scoreLayer`](../../core/logic/scoring/points.js), not the armor drawing,
 hit geometry or local table. Exercise [the two-hit example](interactions.md#reproduce-the-two-hits)
-and repeat hits after regeneration or a rebuild. Update the player rule.
+and repeat hits after regeneration or a rebuild. Update the rule in Help.
 
-**New look.** Follow [one change through the player](interactions.md#follow-a-style-change).
+**New look.** Follow [one change through the game](interactions.md#follow-a-style-change).
 Supply the material painters to [courtArt](../../core/interface/display/sprites.js),
 animation and cue contracts as in [Modern](../../core/styles/modern), and
 `theme.css` with relative artwork. Keep sizes, gaps and targets in the
@@ -79,9 +79,9 @@ and `lacquer.png` under `realistic\backgrounds`, `workshop.png` and
 `glass.png` under `tech-noir\backgrounds`. `skyline` paints the lattice
 tower and works behind `wet_glass`; riveted `braces` are on the room
 side. No rain sprites or game timers are involved. It writes directly to the
-player. For a comparison run the complete script once in a new in-project
+game assets. For a comparison run the complete script once in a new in-project
 scratch mirror of `app\develop\tools\assets`; it creates the corresponding
-`app\core\styles` outputs. Keep the PNGs, not the generator, in the player.
+`app\core\styles` outputs. Keep the PNGs, not the generator, in the game.
 
 **Generated Retro art.** [paint.py](../tools/assets/paint.py) writes
 `dusk.png` and `lake.png` in [backgrounds](../../core/styles/retro/backgrounds).

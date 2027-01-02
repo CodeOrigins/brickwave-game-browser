@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { entry, looks, withChrome } from './chrome.mjs';
 
 const [directory, baseline, revision] = process.argv.slice(2);
-assert.ok(directory && (!revision || (baseline && revision === '--industrial-update' && !process.env.BRICKWAVE_PLAYER)),
+assert.ok(directory && (!revision || (baseline && revision === '--industrial-update' && !process.env.BRICKWAVE_GAME_DIR)),
   'Usage: node tests\\browser\\signals.mjs output-directory [original-signals-directory [--industrial-update]]');
 const rate = 24000;
 const names = ['paddle', 'catch', 'wall', 'armor', 'brick', 'launch', 'miss', 'clear', 'loss', 'win',
@@ -90,7 +90,7 @@ function comparePcm(current, previous) {
 
 const prior = baseline ? readdirSync(baseline).filter(name => looks.includes(name)) : [];
 if (baseline) {
-  const expected = !revision && !process.env.BRICKWAVE_PLAYER && prior.length === 2 ? ['retro', 'modern'] : looks;
+  const expected = !revision && !process.env.BRICKWAVE_GAME_DIR && prior.length === 2 ? ['retro', 'modern'] : looks;
   assert.deepEqual(prior.sort(), expected.toSorted());
 }
 const rendered = new Map();
