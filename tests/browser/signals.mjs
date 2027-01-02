@@ -141,7 +141,7 @@ for (const style of looks) {
       const original = JSON.parse(readFileSync(join(path, 'signals.json')));
       assert.equal(original.rate, rate);
       const compare = (name, current, previous) => {
-        if (revision && style === 'tech-noir') {
+        if (revision && style === 'industrial') {
           // A different tail length alone is not a new machine attack.
           const bytes = rate * .1 * Int16Array.BYTES_PER_ELEMENT;
           const delta = comparePcm(current.subarray(0, bytes), previous.subarray(0, bytes));

@@ -216,7 +216,7 @@ try {
     assert.deepEqual(await b.evaluate('[JSON.stringify(game), sound.enabled, keys.size, document.activeElement.id]'),
       [initial, true, 0, 'player-name']);
     await b.click('#options-dialog [autofocus]');
-    for (const style of ['retro', 'realistic', 'tech-noir']) {
+    for (const style of ['retro', 'pinball', 'industrial']) {
       await play(b, style, 'relaxed');
       await b.press('KeyP');
       await until(b, '!document.pointerLockElement');

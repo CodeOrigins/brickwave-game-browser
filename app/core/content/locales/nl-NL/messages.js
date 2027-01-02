@@ -5,7 +5,7 @@ messagesByLanguage['nl-NL'] = {
   anonymous: 'Anoniem', done: 'Klaar', close: 'Sluiten', cancel: 'Annuleren', restart: 'Opnieuw beginnen',
   style: 'Stijl', lookSound: 'Beeld en geluid', difficulty: 'Moeilijkheid', language: 'Taal', apply: 'Toepassen',
   optional: 'Optioneel', nameNote: 'Voor nieuwe lokale topscores. Eerdere scores houden hun naam.',
-  retro: 'Retro', modern: 'Modern', realistic: 'Flipperkast', 'tech-noir': 'Industrieel',
+  retro: 'Retro', modern: 'Modern', pinball: 'Flipperkast', 'industrial': 'Industrieel',
   relaxed: 'Ontspannen', arcade: 'Arcade', selection: '{style} / {mode}',
   menus: 'Spelmenu’s', gameStatus: 'Spelstatus', inPlay: 'In het spel', playfield: 'Brickwave-speelveld',
   canvasRequired: 'Brickwave heeft een browser met Canvas-ondersteuning nodig.', abilities: 'Bordvaardigheden',

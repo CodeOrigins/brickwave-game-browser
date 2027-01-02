@@ -20,7 +20,7 @@ and keep the failed attempt's output for diagnosis.
 node --test ./tests/unit/game.test.cjs ./tests/unit/lab.test.cjs ./tests/unit/scores.test.cjs
 $out = Join-Path '.scratch' ([guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $out | Out-Null
-$looks = 'retro','modern','realistic','tech-noir'
+$looks = 'retro','modern','pinball','industrial'
 $modes = 'relaxed','arcade'
 foreach ($entry in 'core','develop') {
   $env:BRICKWAVE_ENTRY = $entry
@@ -58,8 +58,10 @@ foreach ($mode in $modes) {
 }
 ```
 
-The IDs `realistic` and `tech-noir` select **Pinball** and **Industrial**.
-These IDs are also used in saved style settings.
+The IDs `pinball` and `industrial` select **Pinball** and **Industrial**.
+Saved choices using the former `realistic` and `tech-noir` IDs are converted on load.
+`node ./tests/browser/style-id-migration.mjs` verifies this migration in a
+fresh offline browser profile for the selected launcher.
 The harness launches headless Chrome with a disposable profile, disables
 networking before `file:` navigation and mutes the device, not the audio
 graph. `develop` is the default. Leave `BRICKWAVE_GAME_DIR` unset for
@@ -193,7 +195,7 @@ foreach ($entry in 'core','develop') {
 }
 $env:BRICKWAVE_ENTRY = 'develop'
 $s = "$out/develop/signals"
-node ./tests/browser/audio.mjs "$out/develop/audio" "$s/retro" "$s/modern" "$s/realistic" "$s/tech-noir"
+node ./tests/browser/audio.mjs "$out/develop/audio" "$s/retro" "$s/modern" "$s/pinball" "$s/industrial"
 ```
 
 [Signals](../../../tests/browser/signals.mjs) renders each selected bank

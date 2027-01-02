@@ -36,7 +36,7 @@ function plantHorn(hz, at, length, gain = .12) {
   ];
 }
 
-const TECH_NOIR_CUES = {
+const INDUSTRIAL_CUES = {
   launch: [...piston(132), steamJet(5930, .167, .18), coil(87, 224, .118, .021, .069),
     ...girder(625, .036, .073, .102)],
   wall: [...girder(957, 0, .077, .074)],

@@ -5,7 +5,7 @@ messagesByLanguage.en = {
   anonymous: 'Anonymous', done: 'Done', close: 'Close', cancel: 'Cancel', restart: 'Restart',
   style: 'Style', lookSound: 'Look + sound', difficulty: 'Difficulty', language: 'Language', apply: 'Apply',
   optional: 'Optional', nameNote: 'Used for new local high scores. Existing scores keep their names.',
-  retro: 'Retro', modern: 'Modern', realistic: 'Pinball', 'tech-noir': 'Industrial',
+  retro: 'Retro', modern: 'Modern', pinball: 'Pinball', 'industrial': 'Industrial',
   relaxed: 'Relaxed', arcade: 'Arcade', selection: '{style} / {mode}',
   menus: 'Player menus', gameStatus: 'Game status', inPlay: 'In play', playfield: 'Brickwave playfield',
   canvasRequired: 'Brickwave requires a browser with Canvas support.', abilities: 'Level abilities',

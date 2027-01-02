@@ -24,8 +24,8 @@ const dist = dirname(outputRoot);
 const git = (...args) => execFileSync('git', ['-C', project, ...args], { encoding: 'utf8' });
 const legal = /@(?:license|preserve)|copyright|^!/i;
 const include = path => ['index.html', 'main.js', 'version.js', 'favicon.svg'].includes(path) || notice(path) ||
-  /^(?:content\/(?:docs|levels|locales)|interface|logic|styles\/(?:retro|modern|realistic|tech-noir))\/.+\.(?:js|css)$/.test(path) ||
-  /^styles\/(?:retro|modern|realistic|tech-noir)\/backgrounds\/[^/]+\.png$/.test(path) ||
+  /^(?:content\/(?:docs|levels|locales)|interface|logic|styles\/(?:retro|modern|pinball|industrial))\/.+\.(?:js|css)$/.test(path) ||
+  /^styles\/(?:retro|modern|pinball|industrial)\/backgrounds\/[^/]+\.png$/.test(path) ||
   /^styles\/retro\/fonts\/[^/]+\.woff$/.test(path);
 const selected = () => listFiles(join(project, corePrefix)).filter(include);
 

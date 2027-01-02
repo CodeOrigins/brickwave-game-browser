@@ -1,6 +1,6 @@
 'use strict';
 
-const TECH_NOIR_MOTION = mechanicalMotion({
+const INDUSTRIAL_MOTION = mechanicalMotion({
   drawBurn(ctx, { x, y, burn }, time) {
     ctx.save();
     ctx.translate(x, y);

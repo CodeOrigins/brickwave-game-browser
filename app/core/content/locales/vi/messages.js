@@ -5,7 +5,7 @@ messagesByLanguage.vi = {
   anonymous: 'Ẩn danh', done: 'Xong', close: 'Đóng', cancel: 'Hủy', restart: 'Chơi lại từ đầu',
   style: 'Phong cách', lookSound: 'Hình ảnh và âm thanh', difficulty: 'Độ khó', language: 'Ngôn ngữ', apply: 'Áp dụng',
   optional: 'Không bắt buộc', nameNote: 'Dùng cho các kỷ lục mới trên máy. Tên của các kỷ lục cũ không đổi.',
-  retro: 'Hoài cổ', modern: 'Hiện đại', realistic: 'Pinball', 'tech-noir': 'Công nghiệp',
+  retro: 'Hoài cổ', modern: 'Hiện đại', pinball: 'Pinball', 'industrial': 'Công nghiệp',
   relaxed: 'Thư giãn', arcade: 'Arcade', selection: '{style} / {mode}',
   menus: 'Trình đơn người chơi', gameStatus: 'Trạng thái trò chơi', inPlay: 'Trong lượt', playfield: 'Sân Brickwave',
   canvasRequired: 'Brickwave cần trình duyệt hỗ trợ Canvas.', abilities: 'Kỹ năng của màn',

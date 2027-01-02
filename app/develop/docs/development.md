@@ -75,8 +75,8 @@ with sound off and reduced motion as well as normal output.
 **Pinball and Industrial paintings.** [finishes.py](../tools/assets/finishes.py)
 uses Python and Pillow with a fixed random seed. From the project root,
 `python .\app\develop\tools\assets\finishes.py` regenerates `walnut.png`
-and `lacquer.png` under `realistic\backgrounds`, `workshop.png` and
-`glass.png` under `tech-noir\backgrounds`. `skyline` paints the lattice
+and `lacquer.png` under `pinball\backgrounds`, `workshop.png` and
+`glass.png` under `industrial\backgrounds`. `skyline` paints the lattice
 tower and works behind `wet_glass`; riveted `braces` are on the room
 side. No rain sprites or game timers are involved. It writes directly to the
 game assets. For a comparison run the complete script once in a new in-project

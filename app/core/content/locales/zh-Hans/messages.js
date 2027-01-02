@@ -5,7 +5,7 @@ messagesByLanguage['zh-Hans'] = {
   anonymous: '匿名', done: '完成', close: '关闭', cancel: '取消', restart: '重新开始',
   style: '风格', lookSound: '画面与音效', difficulty: '难度', language: '语言', apply: '应用',
   optional: '选填', nameNote: '用于新的本地排名。已有成绩的名字不变。',
-  retro: '复古', modern: '现代', realistic: '弹珠台', 'tech-noir': '工业风',
+  retro: '复古', modern: '现代', pinball: '弹珠台', 'industrial': '工业风',
   relaxed: '休闲', arcade: '街机', selection: '{style} / {mode}',
   menus: '玩家菜单', gameStatus: '游戏状态', inPlay: '对局中', playfield: 'Brickwave 游戏区',
   canvasRequired: 'Brickwave 需要支持 Canvas 的浏览器。', abilities: '关卡技能',

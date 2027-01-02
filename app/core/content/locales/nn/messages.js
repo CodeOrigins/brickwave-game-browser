@@ -5,7 +5,7 @@ messagesByLanguage.nn = {
   anonymous: 'Anonym', done: 'Ferdig', close: 'Lat att', cancel: 'Avbryt', restart: 'Start om att',
   style: 'Stil', lookSound: 'Utsjånad og lyd', difficulty: 'Vanskegrad', language: 'Språk', apply: 'Bruk',
   optional: 'Valfritt', nameNote: 'Blir brukt på nye lokale rekordar. Tidlegare resultat held på namna.',
-  retro: 'Retro', modern: 'Moderne', realistic: 'Flipperspel', 'tech-noir': 'Industriell',
+  retro: 'Retro', modern: 'Moderne', pinball: 'Flipperspel', 'industrial': 'Industriell',
   relaxed: 'Avslappa', arcade: 'Arkade', selection: '{style} / {mode}',
   menus: 'Spelmenyar', gameStatus: 'Spelstatus', inPlay: 'I spel', playfield: 'Brickwave-spelfelt',
   canvasRequired: 'Brickwave treng ein nettlesar med Canvas-støtte.', abilities: 'Baneevner',

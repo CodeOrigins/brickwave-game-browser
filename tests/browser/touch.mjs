@@ -576,7 +576,7 @@ try {
         if (mode === 'relaxed') await saveFrame(b, `phone-${style}-ready`);
       }
       for (const mode of ['relaxed', 'arcade']) {
-        await choose(b, mode === 'relaxed' ? 'realistic' : 'tech-noir', mode);
+        await choose(b, mode === 'relaxed' ? 'pinball' : 'industrial', mode);
         await b.evaluate('window.touchCues = []');
         report.cases[`crosswinds-${mode}`] = await crosswinds(b);
       }

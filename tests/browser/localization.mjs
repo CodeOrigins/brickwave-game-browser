@@ -141,7 +141,7 @@ async function journey() {
       await b.press('Escape');
       assert.equal(await active(b), 'options-open');
 
-      await b.chooseOptions({ style: 'realistic', mode: 'arcade' });
+      await b.chooseOptions({ style: 'pinball', mode: 'arcade' });
       await b.click('#options-open');
       await b.click('#player-name');
       await b.send('Input.insertText', { text: syntheticName });
@@ -153,7 +153,7 @@ async function journey() {
       await b.press('KeyP');
       await until(b, 'game.phase === "paused" && !document.pointerLockElement');
       const frozen = await preserved(b);
-      assert.deepEqual([frozen.name, frozen.mute, frozen.look, frozen.saved[2]], [syntheticName, true, 'realistic', scores]);
+      assert.deepEqual([frozen.name, frozen.mute, frozen.look, frozen.saved[2]], [syntheticName, true, 'pinball', scores]);
       await b.click('#options-open');
       assert.ok(await b.evaluate('playerName.disabled && choices.every(button => button.disabled)'));
       const changed = await mouseSelect(b, 'hi');
@@ -192,7 +192,7 @@ async function journey() {
       await b.open();
       report.reopened = await b.evaluate(`[language, game.phase, game.level, game.score, game.lives,
         game.mode, document.body.dataset.look, userName, localStorage.getItem(SCORE_KEY)]`);
-      assert.deepEqual(report.reopened, ['hi', 'ready', 0, 0, 3, 'arcade', 'realistic', syntheticName, scores]);
+      assert.deepEqual(report.reopened, ['hi', 'ready', 0, 0, 3, 'arcade', 'pinball', syntheticName, scores]);
       await b.evaluate('localStorage.setItem(LANGUAGE_KEY, "pt-BR")');
     }, { profile });
     await withChrome(async b => {

@@ -5,7 +5,7 @@ messagesByLanguage.da = {
   anonymous: 'Anonym', done: 'Færdig', close: 'Luk', cancel: 'Annuller', restart: 'Start forfra',
   style: 'Stil', lookSound: 'Udseende og lyd', difficulty: 'Sværhedsgrad', language: 'Sprog', apply: 'Anvend',
   optional: 'Valgfrit', nameNote: 'Bruges til nye lokale rekorder. Tidligere resultater beholder deres navne.',
-  retro: 'Retro', modern: 'Moderne', realistic: 'Flipper', 'tech-noir': 'Industriel',
+  retro: 'Retro', modern: 'Moderne', pinball: 'Flipper', 'industrial': 'Industriel',
   relaxed: 'Afslappet', arcade: 'Arkade', selection: '{style} / {mode}',
   menus: 'Spilmenuer', gameStatus: 'Spilstatus', inPlay: 'I spil', playfield: 'Brickwaves spillefelt',
   canvasRequired: 'Brickwave kræver en browser med Canvas-understøttelse.', abilities: 'Baneevner',

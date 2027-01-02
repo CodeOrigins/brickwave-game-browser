@@ -5,7 +5,7 @@ messagesByLanguage.ja = {
   anonymous: '匿名', done: '完了', close: '閉じる', cancel: 'キャンセル', restart: 'やり直す',
   style: 'スタイル', lookSound: '見た目とサウンド', difficulty: '難易度', language: '言語', apply: '適用',
   optional: '任意', nameNote: '新しいローカル記録に使います。過去の記録の名前は変わりません。',
-  retro: 'レトロ', modern: 'モダン', realistic: 'ピンボール', 'tech-noir': 'インダストリアル',
+  retro: 'レトロ', modern: 'モダン', pinball: 'ピンボール', 'industrial': 'インダストリアル',
   relaxed: 'ゆったり', arcade: 'アーケード', selection: '{style} / {mode}',
   menus: 'プレイヤーメニュー', gameStatus: 'ゲーム状況', inPlay: 'プレイ状況', playfield: 'Brickwave のプレイフィールド',
   canvasRequired: 'Brickwave を遊ぶには Canvas 対応のブラウザーが必要です。', abilities: 'ステージの特殊技',

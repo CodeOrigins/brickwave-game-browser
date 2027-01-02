@@ -6,11 +6,11 @@ import { setTimeout as wait } from 'node:timers/promises';
 import { looks, withChrome } from './chrome.mjs';
 import { pickLab } from './lab-ui.mjs';
 
-const [directory, retro, modern, realistic, noir] = process.argv.slice(2);
+const [directory, retro, modern, pinball, industrial] = process.argv.slice(2);
 assert.ok(directory && retro && modern,
-  'Usage: node tests\\browser\\audio.mjs output-directory retro-signals modern-signals [realistic-signals tech-noir-signals]');
-const sources = { retro, modern, realistic: realistic ?? join(retro, '..', 'realistic'),
-  'tech-noir': noir ?? join(retro, '..', 'tech-noir') };
+  'Usage: node tests\\browser\\audio.mjs output-directory retro-signals modern-signals [pinball-signals industrial-signals]');
+const sources = { retro, modern, pinball: pinball ?? join(retro, '..', 'pinball'),
+  industrial: industrial ?? join(retro, '..', 'industrial') };
 mkdirSync(directory, { recursive: true });
 const save = (file, data) => writeFileSync(join(directory, file), JSON.stringify(data, null, 2) + '\n');
 
@@ -82,7 +82,7 @@ async function capture(evaluate, label, look, cue, banks = references) {
   // rate, synthesize those references directly rather than decimating live samples.
   const mixed = stack.length > 1 || stack[0] === 'armor' || stack[0] === 'fire-burst';
   const synthesize = looks.filter(key => mixed ||
-    (key === 'realistic' || key === 'tech-noir') && rate !== banks[key](stack[0]).rate);
+    (key === 'pinball' || key === 'industrial') && rate !== banks[key](stack[0]).rate);
   const mixes = synthesize.length && await evaluate(
     `(${renderMix})(${JSON.stringify(events)}, ${rate}, ${tail ? .24 : .1}, ${banks === proposals})`);
   const scores = {}, correlation = {};

@@ -1,6 +1,6 @@
 'use strict';
 
-const REALISTIC_MOTION = mechanicalMotion({
+const PINBALL_MOTION = mechanicalMotion({
   chip: new Path2D('M-4 0L1 -4L4 -1L2 4L-3 3Z'),
   facet: new Path2D('M-4 0L1 -4L4 -1L1 2L-3 1Z'),
   drawBurn(ctx, { x, y, burn }, time) {

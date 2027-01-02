@@ -68,21 +68,22 @@
 
 1. Before serving, use **Options**, then Tab to **Industrial** and press
    Space. [Menus](../../core/interface/menus/menus.js) checks
-   `game.canChooseMode`. The `data-style="tech-noir"` button calls
+   `game.canChooseMode`. The `data-style="industrial"` button calls
    `selectStyle`, not `game.action`. The listener saves Style and Difficulty
    together and calls `updatePanel`; the name has its own storage key.
-   The visible labels come from the buttons. `tech-noir` still selects
-   Industrial and `realistic` selects Pinball in `brickwave.options.v1`.
+   The visible labels come from the buttons. `industrial` and `pinball`
+   are saved in `brickwave.options.v1`; former `tech-noir` and
+   `realistic` values are converted on load.
 2. [Startup](../../core/main.js) sets `body.dataset.look` for the
-   [theme](../../core/styles/tech-noir/theme.css). The `styles` entry
-   assigns `TECH_NOIR`, `TECH_NOIR_MOTION` and `TECH_NOIR_CUES` to
+   [theme](../../core/styles/industrial/theme.css). The `styles` entry
+   assigns `INDUSTRIAL`, `INDUSTRIAL_MOTION` and `INDUSTRIAL_CUES` to
    `display.art`, `display.motion` and `sound.cues`. It updates the control
    icons and calls `clearPresentation` to retire old notes, clear trails
    and draw immediately. No game reset, audio unlock or mute toggle.
 3. [Shared layout](../../core/interface/display/layout.css) sets the
    cabinet inset, arena and control bounds. Input maps the arena rectangle
    back to the 640-unit court. [courtArt](../../core/interface/display/sprites.js)
-   puts the [relay finish](../../core/styles/tech-noir/sprites/objects.js)
+   puts the [relay finish](../../core/styles/industrial/sprites/objects.js)
    on each 48 by 24 face and masks the ball to radius 8. The sealed
    shutter's extra seam is painted by `Display.drawTile`. `drawBricks`
    casts all brick shadows before painting any faces. The compositor
@@ -91,9 +92,9 @@
    Help reuses these painters instead of storing separate screenshots.
 4. Close Options and click **Launch**. `action` emits `launch` through
    `present`. `Display.impact` clears the last outcome; `Display.draw`
-   uses the selected material and [motion](../../core/styles/tech-noir/animations/motion.js).
+   uses the selected material and [motion](../../core/styles/industrial/animations/motion.js).
    `Sound.present` calls `play` and [playCue](../../core/interface/sound.js)
-   for the selected [Industrial bank](../../core/styles/tech-noir/sounds/cues.js)
+   for the selected [Industrial bank](../../core/styles/industrial/sounds/cues.js)
    if enabled and available. [Lab](../lab/panel.js) adds only its proposal
    voices while active. Compare the [geometry and sound checks](testing.md#presentation-and-sound)
    after switching back.
