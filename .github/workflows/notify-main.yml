@@ -1,3 +1,4 @@
+# Notify on updates to the main branch.
 name: Notify on main update
 
 on:
