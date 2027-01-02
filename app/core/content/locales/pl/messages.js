@@ -9,7 +9,7 @@ messagesByLanguage.pl = {
   relaxed: 'Spokojny', arcade: 'Zręcznościowy', selection: '{style} / {mode}',
   menus: 'Menu gracza', gameStatus: 'Stan gry', inPlay: 'W grze', playfield: 'Pole gry Brickwave',
   canvasRequired: 'Brickwave wymaga przeglądarki z obsługą Canvas.', abilities: 'Zdolności planszy',
-  score: 'Wynik', livesHeading: 'Życia Tst 08', board: 'Plansza', boardTotal: '/ {total}',
+  score: 'Wynik', livesHeading: 'Życia Tst 09', board: 'Plansza', boardTotal: '/ {total}',
   'board.first-light': 'Świt', 'board.crosswinds': 'Boczne wiatry', 'board.nightfall': 'Zmierzch',
   launch: 'Wystrzel', pause: 'Pauza', resume: 'Wznów', playAgain: 'Zagraj znów',
   switchback: 'Zwrot', sideStep: 'Unik', unavailable: 'Nie na tej planszy', wait: 'Czekaj', ready: 'Gotowe', open: 'Otwórz',
